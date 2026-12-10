@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>
+   Student · Study Goals
+  </title>
+<link href="../../assets/icons/favicon.ico" rel="icon" sizes="any"/>
+<link href="../../assets/icons/favicon-32.png" rel="icon" sizes="32x32" type="image/png"/>
+<link href="../../assets/icons/favicon-16.png" rel="icon" sizes="16x16" type="image/png"/>
+<link href="../../assets/icons/apple-touch-icon.png" rel="apple-touch-icon"/>
+<link href="../../css/style.css" rel="stylesheet">
+<link href="../../css/dashboard.css" rel="stylesheet">
+<link href="../../css/enhance.css" rel="stylesheet">
+<script src="../../js/enhance.js"></script>
+<style>
+   .goal-tools .row { margin-bottom: 10px; }
+    .goal-tools label { display:block; font-size:12px; font-weight:700; color:#675b60; margin-bottom:4px; }
+    .goal-tools input, .goal-tools select, .goal-tools textarea {
+      width:100%; max-width:420px; min-height:40px; padding:9px 11px;
+      border:1px solid #ddd; border-radius:8px; font:inherit; box-sizing:border-box;
+    }
+    .goal-tools textarea { min-height:72px; resize:vertical; }
+    .goal-item {
+      border:1px solid #e8dfe2; border-radius:10px; padding:14px 16px;
+      margin-bottom:12px; background:#fff;
+    }
+    .goal-item h4 { margin:0 0 6px; font-size:15px; }
+    .goal-item.done { opacity:0.75; background:#f7faf7; }
+    .goal-item.done h4 { text-decoration: line-through; }
+    .goal-meta { font-size:13px; color:#6c6670; margin:4px 0; }
+    .goal-btns { margin-top:10px; display:flex; flex-direction:column; gap:8px; max-width:200px; }
+    .goal-btns .btn { text-align:center; padding:9px 12px; font-size:13px; }
+  </style>
+<script>
+   (function(){try{var t=localStorage.getItem("sams.theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t);else if(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)document.documentElement.setAttribute("data-theme","dark");}catch(e){}})();
+  </script>
+<script src="../../js/sams-api-config.js"></script>
+<script src="../../js/sams-auth.js"></script>
+</link></link></link></head>
+<body data-sams-role="student" data-sams-section="college" data-student-section="college">
+<div class="dash">
+<aside class="sidebar">
+<a class="brand" href="../../index.html">
+<img alt="Sternfield logo" src="../../assets/images/logo.jpeg"/>
+<span>
+      STERNFIELD
+      <small>
+       College · SAMS
+      </small>
+</span>
+</a>
+<nav class="sidenav"></nav>
+
+<div class="sidebar-footer" id="roleSidebarFooter"></div></aside>
+<main class="dashmain">
+<header class="topbar">
+<button class="mobile" type="button">
+      ☰
+     </button>
+<b>
+      Student Workspace
+     </b>
+<span class="pill">
+      Sternfield College
+     </span>
+</header>
+<div class="content">
+<div class="eyebrow">
+      Student tools
+     </div>
+<h1>
+      Study Goals
+     </h1>
+<p>
+      Set personal targets for the week. Mark them done as you finish. This stays on your device until the school backend is connected.
+     </p>
+<section class="panel">
+<h3>
+       Add a goal
+      </h3>
+<form class="goal-tools" id="goalForm">
+<div class="row">
+<label for="goalTitle">
+         Goal
+        </label>
+<input id="goalTitle" maxlength="120" placeholder="e.g. Finish Mathematics chapter 4" required=""/>
+</div>
+<div class="row">
+<label for="goalSubject">
+         Subject (optional)
+        </label>
+<input id="goalSubject" maxlength="60" placeholder="e.g. Mathematics"/>
+</div>
+<div class="row">
+<label for="goalWhen">
+         Target day
+        </label>
+<select id="goalWhen">
+<option value="">
+          This week
+         </option>
+<option>
+          Monday
+         </option>
+<option>
+          Tuesday
+         </option>
+<option>
+          Wednesday
+         </option>
+<option>
+          Thursday
+         </option>
+<option>
+          Friday
+         </option>
+<option>
+          Saturday
+         </option>
+<option>
+          Sunday
+         </option>
+</select>
+</div>
+<div class="row">
+<label for="goalNote">
+         Note (optional)
+        </label>
+<textarea id="goalNote" maxlength="300" placeholder="Extra detail…"></textarea>
+</div>
+<div class="row">
+<button class="btn" type="submit">
+         Save goal
+        </button>
+<button class="btn btn-secondary" style="margin-left:8px" type="reset">
+         Clear
+        </button>
+</div>
+<p class="status-note" id="formMsg" role="status">
+</p>
+</form>
+</section>
+<section class="panel">
+<h3>
+       My goals
+      </h3>
+<div class="goal-tools">
+<div class="row">
+<label for="filterDone">
+         Show
+        </label>
+<select id="filterDone">
+<option value="all">
+          All
+         </option>
+<option value="open">
+          Not done yet
+         </option>
+<option value="done">
+          Completed
+         </option>
+</select>
+</div>
+</div>
+<div id="goalList">
+</div>
+<p class="status-note" id="listMsg">
+</p>
+</section>
+</div>
+</main>
+</div>
+<script src="../../js/dashboard.js">
+</script>
+<script>
+   (function () {
+    var KEY = "sams.student.goals.v1";
+    function load(){ try { var r=JSON.parse(localStorage.getItem(KEY)||"[]"); return Array.isArray(r)?r:[]; } catch(e){ return []; } }
+    function save(rows){ localStorage.setItem(KEY, JSON.stringify(rows)); }
+    function uid(){ return (crypto.randomUUID&&crypto.randomUUID())||("g-"+Date.now()+"-"+Math.random().toString(36).slice(2,7)); }
+    function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); }
+
+    var listEl = document.getElementById("goalList");
+    var listMsg = document.getElementById("listMsg");
+    var formMsg = document.getElementById("formMsg");
+    var filterDone = document.getElementById("filterDone");
+
+    document.getElementById("goalForm").addEventListener("submit", function(e){
+      e.preventDefault();
+      var title = document.getElementById("goalTitle").value.trim();
+      var subject = document.getElementById("goalSubject").value.trim();
+      var when = document.getElementById("goalWhen").value;
+      var note = document.getElementById("goalNote").value.trim();
+      if(!title){ formMsg.textContent="Enter a goal."; formMsg.className="status-note error"; return; }
+      var rows = load();
+      rows.unshift({ id:uid(), title:title, subject:subject, when:when, note:note, done:false, createdAt:new Date().toISOString() });
+      save(rows);
+      e.target.reset();
+      formMsg.textContent="Goal saved."; formMsg.className="status-note success";
+      render();
+    });
+
+    function render(){
+      var mode = filterDone.value;
+      var rows = load().filter(function(g){
+        if(mode==="open") return !g.done;
+        if(mode==="done") return !!g.done;
+        return true;
+      });
+      if(!rows.length){
+        listEl.innerHTML = '<div class="empty">No goals in this list yet.</div>';
+        listMsg.textContent = "";
+        return;
+      }
+      listEl.innerHTML = rows.map(function(g){
+        return '<div class="goal-item'+(g.done?" done":"")+'" data-id="'+esc(g.id)+'">'+
+          '<h4>'+esc(g.title)+'</h4>'+
+          '<p class="goal-meta">'+
+            (g.subject?('<strong>Subject:</strong> '+esc(g.subject)+' · '):"")+
+            (g.when?('<strong>Target:</strong> '+esc(g.when)):'<strong>Target:</strong> This week')+
+          '</p>'+
+          (g.note?'<p class="goal-meta">'+esc(g.note)+'</p>':'')+
+          '<div class="goal-btns">'+
+            '<button type="button" class="btn" data-act="toggle">'+(g.done?"Mark as not done":"Mark as done")+'</button>'+
+            '<button type="button" class="btn btn-secondary" data-act="del">Delete</button>'+
+          '</div></div>';
+      }).join("");
+      listEl.querySelectorAll(".goal-item").forEach(function(box){
+        var id = box.getAttribute("data-id");
+        box.querySelector('[data-act="toggle"]').addEventListener("click", function(){
+          var rows = load();
+          rows.forEach(function(g){ if(g.id===id) g.done = !g.done; });
+          save(rows); render();
+        });
+        box.querySelector('[data-act="del"]').addEventListener("click", function(){
+          if(!confirm("Delete this goal?")) return;
+          save(load().filter(function(g){ return g.id!==id; }));
+          render();
+        });
+      });
+      var openCount = load().filter(function(g){ return !g.done; }).length;
+      listMsg.textContent = openCount + " open goal" + (openCount===1?"":"s") + " · " + rows.length + " shown";
+    }
+
+    filterDone.addEventListener("change", render);
+    render();
+  })();
+  </script>
+<script src="../../js/theme.js">
+</script>
+<script>(function(){var s='college';try{s=localStorage.getItem('sams.activeSection')||'college'}catch(e){}var d=s+'-dashboard.html';document.querySelectorAll('.sidenav a').forEach(function(a){if(/dashboard\.html$/.test(a.getAttribute('href')||''))a.setAttribute('href',d)});})();</script><script src="../../js/section-sidebar.js"></script></body>
+</html>

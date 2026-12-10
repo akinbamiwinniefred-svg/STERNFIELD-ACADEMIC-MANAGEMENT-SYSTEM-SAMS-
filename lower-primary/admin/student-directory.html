@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>
+   Administrator · Student Directory
+  </title>
+<link href="../../assets/icons/favicon.ico" rel="icon" sizes="any"/>
+<link href="../../assets/icons/favicon-32.png" rel="icon" sizes="32x32" type="image/png"/>
+<link href="../../assets/icons/favicon-16.png" rel="icon" sizes="16x16" type="image/png"/>
+<link href="../../assets/icons/apple-touch-icon.png" rel="apple-touch-icon"/>
+<link href="../../css/style.css" rel="stylesheet">
+<link href="../../css/dashboard.css" rel="stylesheet">
+<link href="../../css/enhance.css" rel="stylesheet">
+<script src="../../js/enhance.js"></script>
+<style>
+   .dir-tools { margin: 12px 0 16px; }
+    .dir-tools .row { margin-bottom: 10px; }
+    .dir-tools label { display:block; font-size:12px; font-weight:700; color:#675b60; margin-bottom:4px; }
+    .dir-tools input, .dir-tools select {
+      width:100%; max-width:420px; min-height:40px; padding:9px 11px;
+      border:1px solid #ddd; border-radius:8px; font:inherit; box-sizing:border-box;
+    }
+    .dir-table { width:100%; border-collapse:collapse; font-size:14px; }
+    .dir-table th, .dir-table td { border:1px solid #e8dfe2; padding:10px 8px; text-align:left; }
+    .dir-table th { background:#f7eef1; color:#512b35; }
+    .dir-table tr:nth-child(even) { background:#fafafa; }
+    .dir-actions { display:flex; flex-direction:column; gap:6px; max-width:120px; }
+    .dir-actions .btn { padding:8px 10px; font-size:12px; text-align:center; }
+    .tablewrap { overflow:auto; }
+  </style>
+<script>
+   (function(){try{var t=localStorage.getItem("sams.theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t);else if(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)document.documentElement.setAttribute("data-theme","dark");}catch(e){}})();
+  </script>
+<script src="../../js/sams-api-config.js"></script>
+<script src="../../js/sams-auth.js"></script>
+</link></link></link></head>
+<body data-admin-section="lower-primary" data-sams-role="admin" data-sams-section="lower-primary">
+<div class="dash">
+<aside class="sidebar">
+<a class="brand" href="../../index.html">
+<img alt="Sternfield logo" src="../../assets/images/logo.jpeg"/>
+<span>
+      STERNFIELD
+      <small>
+       College · SAMS
+      </small>
+</span>
+</a>
+<nav class="sidenav"></nav>
+
+<div class="sidebar-footer" id="roleSidebarFooter"></div></aside>
+<main class="dashmain">
+<header class="topbar">
+<button class="mobile" type="button">
+      ☰
+     </button>
+<b>
+      Administrator Workspace
+     </b>
+<span class="pill">
+      Sternfield College
+     </span>
+</header>
+<div class="content">
+<div class="eyebrow">
+      Administrator
+     </div>
+<h1>
+      Student Directory
+     </h1>
+<p>
+      Keep a simple list of students for this preview. Search by name, admission number or class. Full school records will come from the backend.
+     </p>
+<section class="panel" hidden="" id="importBox">
+<h3>
+       Import many students (CSV)
+      </h3>
+<p class="status-note">
+       Choose a CSV file with the columns: name, admissionNumber, className, arm, gender, parentPhone. Students already listed are skipped.
+      </p>
+<input accept=".csv,text/csv" id="importFile" type="file"/>
+<p class="status-note" id="importMsg" role="status">
+</p>
+</section>
+<section class="panel">
+<h3>
+       Add student
+      </h3>
+<form class="dir-tools" id="addForm">
+<div class="row">
+<label for="stName">
+         Full name
+        </label>
+<input id="stName" maxlength="100" placeholder="e.g. Ada Okafor" required=""/>
+</div>
+<div class="row">
+<label for="stAdm">
+         Admission number
+        </label>
+<input id="stAdm" maxlength="40" placeholder="e.g. SC/2026/001" required=""/>
+</div>
+<div class="row">
+<label for="stClass">
+         Class
+        </label>
+<input id="stClass" maxlength="20" placeholder="e.g. SS2"/>
+</div>
+<div class="row">
+<label for="stArm">
+         Arm
+        </label>
+<input id="stArm" maxlength="10" placeholder="e.g. A"/>
+</div>
+<div class="row">
+<label for="stGender">
+         Gender (optional)
+        </label>
+<select id="stGender">
+<option value="">
+          —
+         </option>
+<option>
+          Female
+         </option>
+<option>
+          Male
+         </option>
+</select>
+</div>
+<div class="row">
+<label for="stPhone">
+         Parent/guardian phone (optional)
+        </label>
+<input id="stPhone" maxlength="30" placeholder="e.g. 0803…"/>
+</div>
+<div class="row">
+<button class="btn" type="submit">
+         Save student
+        </button>
+<button class="btn btn-secondary" style="margin-left:8px" type="reset">
+         Clear
+        </button>
+</div>
+<p class="status-note" id="formMsg" role="status">
+</p>
+</form>
+</section>
+<section class="panel">
+<h3>
+       All students
+      </h3>
+<div class="dir-tools">
+<div class="row">
+<label for="search">
+         Search
+        </label>
+<input id="search" placeholder="Name, admission no., class…" type="search"/>
+</div>
+<div class="row">
+<label for="filterClass">
+         Class filter
+        </label>
+<select id="filterClass">
+<option value="">
+          All classes
+         </option>
+</select>
+</div>
+</div>
+<div class="tablewrap">
+<table class="data-table dir-table">
+<thead>
+<tr>
+<th>
+           Name
+          </th>
+<th>
+           Admission No.
+          </th>
+<th>
+           Class
+          </th>
+<th>
+           Arm
+          </th>
+<th>
+           Gender
+          </th>
+<th>
+           Parent phone
+          </th>
+<th>
+</th>
+</tr>
+</thead>
+<tbody id="tbody">
+</tbody>
+</table>
+</div>
+<p class="status-note" id="listMsg">
+</p>
+</section>
+</div>
+</main>
+</div>
+<script src="../../js/dashboard.js">
+</script>
+<script>
+   (function () {
+    var KEY = "sams.admin.students.v1";
+    var LIVE = !!(window.SAMS_AUTH && window.SAMS_AUTH.backend);      // true when the backend is connected
+    var rows = [];
+    function localLoad(){ try { var r = JSON.parse(localStorage.getItem(KEY)||"[]"); return Array.isArray(r)?r:[]; } catch(e){ return []; } }
+    function localSave(list){ localStorage.setItem(KEY, JSON.stringify(list)); }
+    function uid(){ return (crypto.randomUUID&&crypto.randomUUID())||("st-"+Date.now()+"-"+Math.random().toString(36).slice(2,7)); }
+    function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); }
+
+    var tbody = document.getElementById("tbody");
+    var listMsg = document.getElementById("listMsg");
+    var formMsg = document.getElementById("formMsg");
+    var search = document.getElementById("search");
+    var filterClass = document.getElementById("filterClass");
+    function say(el, text, kind){ el.textContent = text; el.className = "status-note" + (kind ? " " + kind : ""); }
+
+    function refresh(){
+      if(!LIVE){ rows = localLoad(); render(); return Promise.resolve(); }
+      return window.SAMS_AUTH.request("/api/admin/students").then(function(d){ rows = d.items||[]; render(); })
+        .catch(function(e){ say(listMsg, e.message, "error"); });
+    }
+
+    document.getElementById("addForm").addEventListener("submit", function(e){
+      e.preventDefault();
+      var student = {
+        name: document.getElementById("stName").value.trim(),
+        admissionNumber: document.getElementById("stAdm").value.trim(),
+        className: document.getElementById("stClass").value.trim(),
+        arm: document.getElementById("stArm").value.trim(),
+        gender: document.getElementById("stGender").value,
+        parentPhone: document.getElementById("stPhone").value.trim()
+      };
+      var form = e.target;
+      if(!student.name||!student.admissionNumber){ say(formMsg, "Name and admission number are required.", "error"); return; }
+      if(LIVE){
+        window.SAMS_AUTH.request("/api/admin/students", { method: "POST", body: student })
+          .then(function(){ form.reset(); say(formMsg, "Student saved.", "success"); return refresh(); })
+          .catch(function(err){ say(formMsg, err.message, "error"); });
+        return;
+      }
+      var list = localLoad();
+      if(list.some(function(r){ return String(r.admissionNumber).toLowerCase()===student.admissionNumber.toLowerCase(); })){
+        say(formMsg, "A student with that admission number already exists.", "error"); return;
+      }
+      student.id = uid(); student.createdAt = new Date().toISOString();
+      list.unshift(student); localSave(list);
+      form.reset(); say(formMsg, "Student saved.", "success"); refresh();
+    });
+
+    function filtered(){
+      var q = (search.value||"").trim().toLowerCase();
+      var fc = filterClass.value;
+      var list = rows.slice();
+      if(fc) list = list.filter(function(r){ return r.className===fc; });
+      if(q) list = list.filter(function(r){
+        return [r.name,r.admissionNumber,r.className,r.arm,r.parentPhone].join(" ").toLowerCase().indexOf(q)!==-1;
+      });
+      list.sort(function(a,b){ return (a.name||"").localeCompare(b.name||""); });
+      return list;
+    }
+
+    function fillClasses(){
+      var cur = filterClass.value;
+      var set = {};
+      rows.forEach(function(r){ if(r.className) set[r.className]=1; });
+      var list = Object.keys(set).sort();
+      filterClass.innerHTML = '<option value="">All classes</option>'+list.map(function(c){ return '<option value="'+esc(c)+'">'+esc(c)+'</option>'; }).join("");
+      if(list.indexOf(cur)!==-1) filterClass.value = cur;
+    }
+
+    function render(){
+      fillClasses();
+      var list = filtered();
+      if(!list.length){
+        tbody.innerHTML = '<tr><td colspan="7">No students found.</td></tr>';
+        listMsg.textContent = "";
+        return;
+      }
+      tbody.innerHTML = list.map(function(r){
+        return '<tr data-id="'+esc(r.id)+'">'+
+          '<td>'+esc(r.name)+'</td>'+
+          '<td>'+esc(r.admissionNumber)+'</td>'+
+          '<td>'+esc(r.className||"—")+'</td>'+
+          '<td>'+esc(r.arm||"—")+'</td>'+
+          '<td>'+esc(r.gender||"—")+'</td>'+
+          '<td>'+esc(r.parentPhone||"—")+'</td>'+
+          '<td><div class="dir-actions"><button type="button" class="btn btn-secondary" data-act="del">Delete</button></div></td>'+
+        '</tr>';
+      }).join("");
+      tbody.querySelectorAll("[data-act=del]").forEach(function(btn){
+        btn.addEventListener("click", function(){
+          var id = btn.closest("tr").getAttribute("data-id");
+          if(!confirm("Remove this student from the directory?")) return;
+          if(LIVE){
+            window.SAMS_AUTH.request("/api/admin/students/"+encodeURIComponent(id), { method: "DELETE" })
+              .then(refresh).catch(function(err){ say(listMsg, err.message, "error"); });
+            return;
+          }
+          localSave(localLoad().filter(function(r){ return r.id!==id; }));
+          refresh();
+        });
+      });
+      say(listMsg, list.length + (list.length===1?" student":" students"));
+    }
+
+    // CSV import (backend only): columns name, admissionNumber, className, arm, gender, parentPhone
+    var importBox = document.getElementById("importBox");
+    if(importBox){
+      importBox.hidden = !LIVE;
+      document.getElementById("importFile").addEventListener("change", function(ev){
+        var file = ev.target.files[0];
+        var msg = document.getElementById("importMsg");
+        if(!file) return;
+        var reader = new FileReader();
+        reader.onload = function(){
+          say(msg, "Importing…");
+          window.SAMS_AUTH.request("/api/admin/students/import", { method: "POST", body: { csv: String(reader.result) } })
+            .then(function(r){
+              say(msg, "Added " + r.added + " student(s). Skipped " + r.skippedExisting + " already listed." + (r.errors.length ? " Problems: " + r.errors.slice(0,3).join(" ") : ""), r.errors.length ? "error" : "success");
+              ev.target.value = ""; return refresh();
+            })
+            .catch(function(err){ say(msg, err.message, "error"); });
+        };
+        reader.readAsText(file);
+      });
+    }
+
+    search.addEventListener("input", render);
+    filterClass.addEventListener("change", render);
+    refresh();
+  })();
+  </script>
+<script src="../../js/theme.js">
+</script>
+<script>(function(){var s='college';try{s=localStorage.getItem('sams.activeSection')||'college'}catch(e){}var d=s==='college'?'college-dashboard.html':s+'-dashboard.html';document.querySelectorAll('.sidenav a').forEach(function(a){if(/dashboard\.html$/.test(a.getAttribute('href')||''))a.setAttribute('href',d)});})();</script><script src="../../js/section-sidebar.js"></script></body>
+</html>

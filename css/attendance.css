@@ -1,0 +1,868 @@
+/* Polish layer — brand colours unchanged */
+.ct-toolbar, .register-toolbar {
+    gap: 12px !important;
+}
+.ct-field label, .field label {
+    letter-spacing: 0.01em;
+}
+.ct-field input, .ct-field select, .register-toolbar input, .register-toolbar select {
+    border-radius: 10px !important;
+    border-color: #e4dce0 !important;
+}
+.ct-field input:focus, .ct-field select:focus, .register-toolbar input:focus, .register-toolbar select:focus {
+    outline: none;
+    border-color: #efc5cd !important;
+    box-shadow: 0 0 0 3px #fff0f2;
+}
+.subject-tab {
+    border-radius: 999px !important;
+}
+.subject-tabs {
+    gap: 8px !important;
+    flex-wrap: wrap;
+}
+.panel .ct-note, .att-note {
+    line-height: 1.55;
+}
+ /* SAMS attendance register styles (Class Teacher, Subject Teacher, Admin) */
+/* ---- Extracted from teacher/mark-attendance.html ---- */
+.ct-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: end;
+    margin: 14px 0 18px
+}
+.ct-field {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 130px
+}
+.ct-field label {
+    font-size: 12px;
+    font-weight: 700;
+    color: #675b60
+}
+.ct-field input,.ct-field select {
+    min-height: 40px;
+    padding: 9px 11px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background: #fff;
+    font: inherit
+}
+.ct-field.wide {
+    min-width: 190px
+}
+.ct-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin: 14px 0
+}
+.ct-note {
+    font-size: 13px;
+    color: #6c6670;
+    margin: 8px 0
+}
+.ct-sheet {
+    background: #fff;
+    border: 1px solid #e8dfe2;
+    border-radius: 12px;
+    padding: 14px
+}
+.ct-sheet-head {
+    text-align: center;
+    border-bottom: 2px solid #7f1d35;
+    padding: 4px 0 12px;
+    margin-bottom: 12px
+}
+.ct-sheet-head h2 {
+    font-size: 19px;
+    margin: 0;
+    color: #7f1d35;
+    letter-spacing: .06em
+}
+.ct-sheet-head p {
+    font-size: 11px;
+    margin: 4px 0 0;
+    letter-spacing: .08em
+}
+.ct-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 20px;
+    font-size: 12px;
+    margin: 10px 0
+}
+.ct-meta strong {
+    color: #4b2630
+}
+.ct-grid-wrap {
+    overflow: auto;
+    border: 1px solid #d8cbd0;
+    border-radius: 7px;
+    max-width: 100%
+}
+table.ct-register {
+    border-collapse: collapse;
+    min-width: max-content;
+    width: 100%;
+    font-size: 11px;
+    background: #fff
+}
+.ct-register th,.ct-register td {
+    border: 1px solid #cfc3c8;
+    padding: 4px 3px;
+    text-align: center;
+    white-space: nowrap
+}
+.ct-register thead th {
+    background: #f7eef1;
+    color: #512b35;
+    font-weight: 800
+}
+.ct-register .ct-name {
+    text-align: left;
+    min-width: 175px;
+    position: sticky;
+    left: 0;
+    background: #fff;
+    z-index: 1
+}
+.ct-register thead .ct-name {
+    background: #f7eef1;
+    z-index: 3
+}
+.ct-register .ct-no {
+    min-width: 34px;
+    position: sticky;
+    left: 0;
+    background: #fff;
+    z-index: 2
+}
+.ct-register thead .ct-no {
+    background: #f7eef1
+}
+.ct-register .ct-day {
+    min-width: 34px
+}
+.ct-register .ct-mark {
+    width: 34px;
+    height: 29px;
+    min-width: 34px;
+    border: 0;
+    border-radius: 3px;
+    background: transparent;
+    font-weight: 800;
+    cursor: pointer
+}
+.ct-register .ct-mark[data-status="P"] {
+    background: #dcfce7;
+    color: #166534
+}
+.ct-register .ct-mark[data-status="A"] {
+    background: #fee2e2;
+    color: #991b1b
+}
+.ct-register .ct-mark[data-status="L"] {
+    background: #ffedd5;
+    color: #9a3412
+}
+.ct-register .ct-days {
+    background: #f3e5e9;
+    font-weight: 800
+}
+.ct-register .ct-count {
+    min-width: 43px;
+    font-weight: 800
+}
+.ct-student-tools {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: end;
+    margin: 12px 0;
+    padding: 12px;
+    border: 1px dashed #d8cbd0;
+    border-radius: 8px;
+    background: #fffafa
+}
+.ct-student-tools .ct-field {
+    min-width: 160px
+}
+.ct-student-tools button {
+    min-height: 39px
+}
+.ct-student-input {
+    width: 100%;
+    min-width: 135px;
+    padding: 6px;
+    border: 1px solid #d8cbd0;
+    border-radius: 5px;
+    font: inherit;
+    text-align: left;
+    background: #fff
+}
+.ct-adm-input {
+    min-width: 105px
+}
+.ct-bottom {
+    display: grid;
+    grid-template-columns: repeat(4,minmax(100px,1fr));
+    gap: 9px;
+    margin: 14px 0
+}
+.ct-total {
+    border: 1px solid #eadde1;
+    border-radius: 8px;
+    padding: 10px;
+    text-align: center;
+    background: #fffafa
+}
+.ct-total span {
+    display: block;
+    font-size: 11px;
+    color: #675b60
+}
+.ct-total strong {
+    display: block;
+    font-size: 20px;
+    margin-top: 3px
+}
+.ct-comments {
+    margin-top: 14px
+}
+.ct-comments label {
+    display: block;
+    font-weight: 700;
+    font-size: 13px;
+    margin-bottom: 6px
+}
+.ct-comments textarea {
+    width: 100%;
+    min-height: 75px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 10px;
+    font: inherit
+}
+.ct-signature {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    margin-top: 14px;
+    font-size: 12px
+}
+.ct-signature input {
+    padding: 7px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    max-width: 250px
+}
+.ct-history {
+    margin-top: 18px
+}
+.ct-history-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px
+}
+.ct-history-list button {
+    border: 1px solid #dfcfd5;
+    background: #fff;
+    padding: 8px 10px;
+    border-radius: 8px;
+    cursor: pointer
+}
+.ct-history-list button:hover {
+    background: #f9edf1
+}
+.ct-legend {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    font-size: 11px;
+    margin: 8px 0
+}
+.ct-legend b {
+    padding: 3px 7px;
+    border-radius: 4px
+}
+@media(max-width:650px) {
+    .ct-bottom {
+        grid-template-columns: repeat(2,minmax(0,1fr))
+    }
+    .ct-sheet {
+        padding: 8px
+    }
+}
+@media print {
+    body {
+        background: #fff!important
+    }
+    .sidebar,.topbar,.ct-toolbar,.ct-actions,.ct-history,.ct-note,.eyebrow,h1,.content>p {
+        display: none!important
+    }
+    .dashmain,.content,.panel {
+        margin: 0!important;
+        padding: 0!important;
+        border: 0!important;
+        box-shadow: none!important
+    }
+    .ct-sheet {
+        border: 0;
+        padding: 0
+    }
+    .ct-grid-wrap {
+        overflow: visible;
+        border: 0
+    }
+    table.ct-register {
+        font-size: 7px
+    }
+    .ct-register th,.ct-register td {
+        padding: 2px 1px
+    }
+    .ct-register .ct-mark {
+        height: 19px;
+        width: 22px;
+        min-width: 22px
+    }
+    .ct-register .ct-name {
+        min-width: 110px
+    }
+    @page {
+        size: landscape;
+        margin: 8mm
+    }
+}
+ /* ---- Extracted from teacher/subject-attendance.html ---- */
+/* ========== Physical-register look ========== */
+.st-register {
+    display: grid;
+    gap: 14px
+}
+.st-register > * { min-width: 0; }
+.subject-tabs {
+    display: flex;
+    gap: 7px;
+    flex-wrap: wrap;
+    align-items: center;
+    margin: 8px 0
+}
+.subject-tab {
+    border: 1px solid #c5cdd8;
+    background: #f4f6f9;
+    color: #1e2a3a;
+    border-radius: 8px;
+    padding: 7px 12px;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    font-size: 13px
+}
+.subject-tab[aria-selected="true"] {
+    background: #174b36;
+    color: #fff;
+    border-color: #174b36
+}
+.subject-tab.add {
+    background: #fff;
+    color: #174b36;
+    border-style: dashed
+}
+.reg-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    align-items: end
+}
+.reg-controls .field {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 120px
+}
+.reg-controls label {
+    font-size: 10px;
+    font-weight: 700;
+    color: #5a6574;
+    text-transform: uppercase;
+    letter-spacing: .04em
+}
+.reg-controls input,.reg-controls select {
+    min-height: 36px;
+    padding: 6px 8px;
+    border: 1px solid #c5cdd8;
+    border-radius: 7px;
+    background: #fff;
+    color: #18212d;
+    font: inherit;
+    font-size: 13px
+}
+.reg-controls .subject-name {
+    min-width: 180px
+}
+.reg-meta {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    align-items: center;
+    margin: 6px 0 2px
+}
+.reg-meta strong {
+    font-size: 13px
+}
+.reg-legend {
+    font-size: 11px;
+    color: #5d6672
+}
+.register-scroll {
+    overflow: auto;
+    border: 2px solid #2c3a4d;
+    border-radius: 2px;
+    background: #f7f9fc;
+    max-height: 70vh;
+    box-shadow: 0 2px 8px rgba(0,0,0,.12);
+}
+.register-sheet {
+    min-width: 2100px;
+    padding: 6px 8px 10px;
+    color: #111;
+    background: #f7f9fc;
+}
+.sheet-heading {
+    text-align: center;
+    border: 1.5px solid #1a2533;
+    padding: 6px 8px;
+    margin-bottom: 4px;
+    background: #e8eef5;
+}
+.sheet-heading h2 {
+    font-size: 15px;
+    margin: 0 0 1px;
+    color: #111;
+    letter-spacing: .06em;
+    font-weight: 800
+}
+.sheet-heading p {
+    margin: 0;
+    font-size: 9px;
+    color: #334155;
+    font-weight: 700;
+    letter-spacing: .03em
+}
+.sheet-meta {
+    font-size: 11px;
+    margin: 4px 0 5px;
+    display: flex;
+    gap: 18px;
+    flex-wrap: wrap;
+    font-weight: 700;
+    color: #1e293b
+}
+.register-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 9.5px;
+    table-layout: fixed;
+    background: #fff;
+}
+.register-table th, .register-table td {
+    border: 1px solid #3d4f63;
+    padding: 0;
+    text-align: center;
+    vertical-align: middle;
+    height: 22px;
+}
+.register-table thead th {
+    background: #d6e0ec;
+    color: #0f172a;
+    font-weight: 800;
+    line-height: 1.1;
+    font-size: 9px;
+}
+.register-table thead .group {
+    background: #b8c9dc;
+    font-size: 10px;
+    letter-spacing: .04em;
+    height: 20px;
+}
+.register-table thead .term-h {
+    background: #a8bdd4;
+    font-size: 9.5px;
+}
+.register-table thead .week-label {
+    background: #c9d6e6;
+    font-size: 8.5px;
+    height: 18px;
+}
+.register-table thead .day-h {
+    background: #dce5f0;
+    font-size: 8px;
+    width: 15px;
+    height: 16px;
+}
+.register-table .sn, .register-table .name-col, .register-table .adm-col {
+    position: sticky;
+    background: #eef3f9;
+    z-index: 3;
+}
+.register-table .sn {
+    left: 0;
+    width: 26px;
+    z-index: 4
+}
+.register-table .name-col {
+    left: 26px;
+    width: 150px;
+    text-align: left;
+    z-index: 4
+}
+.register-table .adm-col {
+    left: 176px;
+    width: 72px;
+    z-index: 4
+}
+.register-table thead .sn, .register-table thead .name-col, .register-table thead .adm-col {
+    background: #c5d4e6;
+    z-index: 5
+}
+.register-table .day-cell {
+    width: 15px;
+    padding: 0
+}
+.register-table .score-cell {
+    width: 34px
+}
+.register-table .grade-cell {
+    width: 30px
+}
+.register-table input {
+    width: 100%;
+    height: 100%;
+    box-sizing: border-box;
+    border: 0;
+    background: transparent;
+    text-align: center;
+    font: inherit;
+    color: #111;
+    padding: 0 1px;
+    min-width: 0;
+    outline: none;
+}
+.register-table .name-input {
+    text-align: left;
+    padding-left: 4px;
+    font-size: 10px;
+    font-weight: 600;
+}
+.register-table .day-btn {
+    display: block;
+    width: 100%;
+    height: 20px;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+    font-size: 9px;
+    font-weight: 800;
+    line-height: 1;
+    padding: 0;
+    color: #111;
+}
+.register-table .day-btn:hover {
+    background: #e2e8f0
+}
+.register-table .day-btn.P {
+    background: #bbf7d0;
+    color: #14532d
+}
+.register-table .day-btn.A {
+    background: #fecaca;
+    color: #7f1d1d
+}
+.register-table .day-btn.L {
+    background: #fed7aa;
+    color: #9a3412
+}
+.register-table tbody tr:nth-child(even) td {
+    background: #f1f5f9
+}
+.register-table tbody tr:nth-child(even) .sn, .register-table tbody tr:nth-child(even) .name-col, .register-table tbody tr:nth-child(even) .adm-col {
+    background: #e8eef6
+}
+.register-table tbody tr:hover td {
+    background: #e0f2fe
+}
+.register-table tbody tr:hover .sn, .register-table tbody tr:hover .name-col, .register-table tbody tr:hover .adm-col {
+    background: #d0e8f8
+}
+.register-table tfoot th {
+    background: #c5d4e6;
+    font-size: 10px;
+    padding: 3px 4px;
+    height: auto;
+}
+.student-tools {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin: 10px 0 2px;
+    align-items: center
+}
+.student-tools input {
+    padding: 7px 9px;
+    border: 1px solid #c5cdd8;
+    border-radius: 7px;
+    min-width: 170px;
+    font: inherit;
+    font-size: 13px
+}
+.register-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 10px;
+    align-items: center
+}
+.register-status {
+    font-size: 13px;
+    margin-top: 6px;
+    color: #475569;
+    min-height: 18px
+}
+.register-status.good {
+    color: #166534;
+    font-weight: 600
+}
+.register-status.bad {
+    color: #b91c1c;
+    font-weight: 600
+}
+.sig-line {
+    font-size: 10px;
+    margin-top: 6px;
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    color: #334155
+}
+@media print {
+    body * {
+        visibility: hidden!important
+    }
+    #print-area,#print-area * {
+        visibility: visible!important
+    }
+    #print-area {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%
+    }
+    .sidebar,.topbar,.reg-controls,.subject-tabs,.register-actions,.student-tools,.reg-legend,.reg-meta {
+        display: none!important
+    }
+    .register-scroll {
+        overflow: visible;
+        border: 0;
+        max-height: none;
+        box-shadow: none
+    }
+    .register-sheet {
+        min-width: 0;
+        padding: 0;
+        background: #fff
+    }
+    .register-table {
+        font-size: 7.5px
+    }
+    .register-table .sn,.register-table .name-col,.register-table .adm-col {
+        position: static
+    }
+}
+ /* Expanded academic-report columns: readable labels and comfortable score boxes */
+.register-sheet {
+    min-width: 3000px;
+}
+.register-table .score-cell {
+    width: 76px !important;
+    min-width: 76px;
+}
+.register-table .grade-cell {
+    width: 62px !important;
+    min-width: 62px;
+}
+.register-table thead tr:last-child th.score-cell, .register-table thead tr:last-child th.grade-cell {
+    min-width: 76px;
+    width: 76px;
+    height: 42px;
+    padding: 5px 4px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    line-height: 1.2;
+    font-size: 11px;
+}
+.register-table thead tr:last-child th.grade-cell {
+    min-width: 62px;
+    width: 62px;
+}
+.register-table tbody td.score-cell, .register-table tbody td.grade-cell {
+    height: 30px;
+}
+.register-table tbody td.score-cell input, .register-table tbody td.grade-cell input {
+    min-width: 0;
+    padding: 2px 4px;
+    font-size: 12px;
+}
+.register-table thead .term-h {
+    height: 26px;
+    font-size: 11px;
+    padding: 4px;
+}
+@media print {
+    .register-sheet {
+        min-width: 3000px
+    }
+    .register-table thead tr:last-child th.score-cell, .register-table thead tr:last-child th.grade-cell {
+        font-size: 8px;
+        padding: 2px;
+    }
+}
+ /* ---- Extracted from admin/school-attendance.html ---- */
+.att-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px
+}
+.att-table th,.att-table td {
+    padding: 10px 12px;
+    border-bottom: 1px solid #f0e8ea;
+    text-align: left;
+    white-space: nowrap
+}
+.att-table th {
+    background: #faf4f5;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: .03em;
+    color: #675b60
+}
+.att-table tr:last-child td {
+    border-bottom: 0
+}
+.att-table tr:hover td {
+    background: #fffbfc
+}
+.att-badge {
+    display: inline-block;
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700
+}
+.badge-p {
+    background: #dcfce7;
+    color: #166534
+}
+.badge-a {
+    background: #fee2e2;
+    color: #991b1b
+}
+.badge-l {
+    background: #ffedd5;
+    color: #9a3412
+}
+.badge-e {
+    background: #e0e7ff;
+    color: #3730a3
+}
+.att-note {
+    font-size: 13px;
+    color: #6c6670
+}
+.toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    margin-bottom: 14px
+}
+.toolbar select,.toolbar input {
+    padding: 10px 12px;
+    border: 1px solid #ddd;
+    border-radius: 9px;
+    font: inherit;
+    min-height: 40px;
+    background: #fff
+}
+@media(max-width:700px) {
+    .att-table th:nth-child(2),.att-table td:nth-child(2), .att-table th:nth-child(7),.att-table td:nth-child(7) {
+        display: none
+    }
+}
+.attendance-stat-cards .stat {
+    border: 0;
+    cursor: pointer;
+    text-align: left;
+    color: inherit;
+    font: inherit
+}
+.attendance-stat-cards .stat small {
+    display: block;
+    font-size: 11px;
+    font-weight: 500;
+    color: #756b70;
+    margin-top: 5px
+}
+.attendance-stat-cards .stat:focus {
+    outline: 3px solid #9f5368;
+    outline-offset: 2px
+}
+ /* Clear row/column grid on registers */
+.ct-register, .register-table {
+    border-collapse: collapse !important;
+    border: 1px solid #c9b8bd !important;
+}
+.ct-register th, .ct-register td, .register-table th, .register-table td {
+    border: 1px solid #c9b8bd !important;
+}
+[data-theme="dark"] .ct-register, [data-theme="dark"] .register-table {
+    border-color: #4a3e42 !important;
+}
+[data-theme="dark"] .ct-register th, [data-theme="dark"] .ct-register td, [data-theme="dark"] .register-table th, [data-theme="dark"] .register-table td {
+    border-color: #4a3e42 !important;
+    color: #f3eef0;
+}
+[data-theme="dark"] .ct-register th, [data-theme="dark"] .register-table th {
+    background: #3a2228 !important;
+    color: #ffd6dd !important;
+}
+
+/* ===== Subject register: comfortable spacing (readable, not cramped) ===== */
+.register-sheet { min-width: 3900px; }
+.register-table { font-size: 12px; }
+.register-table th, .register-table td { height: 34px; padding: 2px 3px; }
+.register-table thead th { font-size: 11px; line-height: 1.25; padding: 6px 4px; }
+.register-table thead .group { font-size: 12px; height: 30px; letter-spacing: .05em; }
+.register-table thead .term-h { font-size: 11.5px; height: 28px; }
+.register-table thead .week-label { font-size: 11px; height: 26px; }
+.register-table thead .day-h { font-size: 11px; width: 26px; height: 26px; }
+.register-table .day-cell { width: 26px; padding: 0; }
+.register-table .sn { left: 0; width: 40px; }
+.register-table .name-col { left: 40px; width: 200px; }
+.register-table .adm-col { left: 240px; width: 110px; }
+.register-table .name-input { font-size: 13px; padding-left: 8px; }
+.register-table input { font-size: 12px; padding: 0 4px; }
+.register-table .day-btn { height: 30px; font-size: 12px; }
+.register-table .score-cell { width: 80px !important; min-width: 80px; }
+.register-table .grade-cell { width: 66px !important; min-width: 66px; }
+.register-table tfoot th { font-size: 12px; padding: 8px 6px; }
+.register-table tbody td { border-color: #8fa2b8; }
+
+
+.register-scroll { max-width: 100%; }

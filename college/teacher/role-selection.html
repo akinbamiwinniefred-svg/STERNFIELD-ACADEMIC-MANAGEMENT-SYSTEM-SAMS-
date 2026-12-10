@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>
+   Select Teacher Role | Sternfield SAMS
+  </title>
+<link href="../../assets/icons/favicon.ico" rel="icon" sizes="any"/>
+<link href="../../assets/icons/favicon-32.png" rel="icon" sizes="32x32" type="image/png"/>
+<link href="../../assets/icons/favicon-16.png" rel="icon" sizes="16x16" type="image/png"/>
+<link href="../../assets/icons/apple-touch-icon.png" rel="apple-touch-icon"/>
+<link href="../../css/style.css" rel="stylesheet">
+<link href="../../css/dashboard.css" rel="stylesheet">
+<link href="../../css/enhance.css" rel="stylesheet">
+<script src="../../js/enhance.js"></script>
+<script>
+   (function(){try{var t=localStorage.getItem("sams.theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t);else if(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)document.documentElement.setAttribute("data-theme","dark");}catch(e){}})();
+  </script>
+</link></link></link></head>
+<body data-sams-role="teacher" data-sams-section="college" data-teacher-section="college">
+<main class="auth">
+<section class="authvisual">
+<div>
+<div class="eyebrow" style="color:#ffe1e5">
+      STERNFIELD COLLEGE
+     </div>
+<h1>
+      Raising Global Leaders.
+     </h1>
+<p style="color:white">
+      Choose the teacher workspace assigned to you.
+     </p>
+</div>
+</section>
+<section class="authpanel">
+<div class="authbox" style="max-width:620px">
+<a href="../../portal.html">
+      ← Back to Portal
+     </a>
+<p class="eyebrow">
+      TEACHER PORTAL
+     </p>
+<h1>
+      Select your teacher role
+     </h1>
+<p>
+      Choose the role authorised by the school before signing in.
+     </p>
+<div class="role-choice-grid" id="teacherRoleGrid">
+<article class="role-choice">
+<div class="eyebrow">
+        CLASS MANAGEMENT
+       </div>
+<h2>
+        Class Teacher
+       </h2>
+<p>
+        Manage class attendance, generate examination and test results, manage parent contacts, view the school calendar and read school broadcasts.
+       </p>
+<a class="btn" href="../class-teacher/login.html?role=class">
+        Continue as Class Teacher →
+       </a>
+</article>
+<article class="role-choice">
+<div class="eyebrow">
+        SUBJECT MANAGEMENT
+       </div>
+<h2>
+        Subject Teacher
+       </h2>
+<p>
+        Mark your subject register, view the school calendar and read school broadcasts. Class attendance and result generation are not available.
+       </p>
+<a class="btn" href="../subject-teacher/login.html?role=subject">
+        Continue as Subject Teacher →
+       </a>
+</article>
+</div>
+<small style="display:block;margin-top:20px">
+      Your assigned role and permissions must be verified by the SAMS backend.
+     </small>
+</div>
+</section>
+</main>
+<script src="../../js/main.js">
+</script>
+<script>
+   (function(){var p=new URLSearchParams(location.search),section=p.get('section')||localStorage.getItem('sams.activeSection')||'college';var isCollege=section==='college';try{localStorage.setItem('sams.activeSection',section)}catch(e){}var subject=document.querySelector('.role-choice-grid .role-choice:nth-child(2)');if(!isCollege&&subject)subject.remove();document.querySelectorAll('.role-choice a').forEach(function(a){var u=new URL(a.href);u.searchParams.set('section',section);a.href=u.pathname+u.search;});var back=document.querySelector('.authbox>a');if(back)back.href='../../section-access.html?section='+encodeURIComponent(section);var title=document.querySelector('.authbox h1');if(title)title.textContent=isCollege?'Select your teacher role':'Teacher Portal';var desc=document.querySelector('.authbox>p:not(.eyebrow)');if(desc&&!isCollege)desc.textContent='This section uses class-teacher access. Subject-teacher access is available only in College.';var role=p.get('role');if(role)sessionStorage.setItem('samsTeacherRole',role);})();
+  </script>
+<script src="../../js/theme.js">
+</script>
+</body>
+</html>

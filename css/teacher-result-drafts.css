@@ -1,0 +1,46 @@
+
+.result-drafts { margin-top: 28px; }
+.result-drafts h2 { margin: 0 0 8px; }
+.draft-notice { padding: 12px 14px; border-radius: 10px; background: var(--surface, #f4f6f8); margin: 14px 0; }
+.draft-error { color: #b42318; }
+.draft-group { margin-top: 22px; }
+.draft-group h3 { margin-bottom: 10px; }
+.draft-list { display: grid; gap: 12px; }
+.draft-card { border: 1px solid var(--line, #ddd); border-radius: 12px; padding: 15px; background: var(--card, #fff); }
+.draft-card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
+.draft-card h3 { margin: 0 0 4px; }
+.draft-card p { margin: 5px 0; }
+.draft-card-top p, .draft-meta { color: var(--muted, #667085); font-size: .9rem; }
+.draft-status { display: inline-block; border-radius: 999px; padding: 6px 10px; font-size: .78rem; font-weight: 700; }
+.draft-pending { background: #fff4d6; color: #805b00; }
+.draft-approved { background: #e5f6ec; color: #176b3a; }
+.draft-rejected { background: #fde8e7; color: #a12b24; }
+.draft-published { background: #e7efff; color: #1e4f9a; }
+.draft-message { font-weight: 600; }
+.draft-reason { border-left: 3px solid #b42318; padding: 8px 10px; background: #fff6f5; }
+.draft-empty { color: var(--muted, #667085); padding: 12px 0; }
+
+
+/* Clickable draft cards */
+a.draft-card-link {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
+  transition: border-color .15s ease, box-shadow .15s ease, transform .12s ease;
+}
+a.draft-card-link:hover {
+  border-color: #2563eb;
+  box-shadow: 0 6px 18px rgba(37, 99, 235, 0.12);
+  transform: translateY(-1px);
+}
+a.draft-card-link:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 2px;
+}
+.draft-action {
+  margin-top: 10px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #2563eb;
+}

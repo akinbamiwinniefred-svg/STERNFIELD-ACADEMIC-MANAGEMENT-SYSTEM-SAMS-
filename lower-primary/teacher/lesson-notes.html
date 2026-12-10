@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>
+   Subject Teacher · Lesson Notes
+  </title>
+<link href="../../assets/icons/favicon.ico" rel="icon" sizes="any"/>
+<link href="../../assets/icons/favicon-32.png" rel="icon" sizes="32x32" type="image/png"/>
+<link href="../../assets/icons/favicon-16.png" rel="icon" sizes="16x16" type="image/png"/>
+<link href="../../assets/icons/apple-touch-icon.png" rel="apple-touch-icon"/>
+<link href="../../css/style.css" rel="stylesheet">
+<link href="../../css/dashboard.css" rel="stylesheet">
+<link href="../../css/enhance.css" rel="stylesheet">
+<script src="../../js/enhance.js"></script>
+<style>
+   .ln-box {
+      border: 1px solid #e8dfe2;
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 12px;
+      background: #fff;
+    }
+    .ln-box h4 {
+      margin: 0 0 8px;
+      font-size: 16px;
+      color: #3a2430;
+    }
+    .ln-line {
+      font-size: 13px;
+      color: #6c6670;
+      margin: 3px 0;
+    }
+    .ln-desc {
+      margin: 10px 0 0;
+      font-size: 14px;
+      color: #4a4448;
+      line-height: 1.5;
+    }
+    .ln-btns {
+      margin-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-width: 220px;
+    }
+    .ln-btns .btn,
+    .ln-btns a.btn {
+      width: 100%;
+      text-align: center;
+      padding: 10px 12px;
+      font-size: 13px;
+    }
+    .ln-tools {
+      margin: 12px 0 16px;
+    }
+    .ln-tools .row {
+      margin-bottom: 10px;
+    }
+    .ln-tools label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: #675b60;
+      margin-bottom: 4px;
+    }
+    .ln-tools input,
+    .ln-tools select,
+    .ln-tools textarea {
+      width: 100%;
+      max-width: 420px;
+      min-height: 40px;
+      padding: 9px 11px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      font: inherit;
+      background: #fff;
+      box-sizing: border-box;
+    }
+    .ln-tools textarea {
+      min-height: 80px;
+      resize: vertical;
+    }
+    .ln-empty {
+      padding: 24px;
+      text-align: center;
+      color: #756b70;
+      border: 1px dashed #d9cbd0;
+      border-radius: 10px;
+    }
+    .ln-view-body {
+      max-height: 60vh;
+      overflow: auto;
+      margin: 12px 0;
+    }
+    .ln-view-body img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 6px;
+    }
+    .ln-view-body iframe {
+      width: 100%;
+      min-height: 360px;
+      border: 1px solid #e8dfe2;
+      border-radius: 6px;
+    }
+    .ln-view-body pre {
+      white-space: pre-wrap;
+      word-break: break-word;
+      background: #f7f4f5;
+      padding: 12px;
+      border-radius: 8px;
+      font-size: 13px;
+    }
+    dialog.ln-dialog {
+      border: 0;
+      border-radius: 12px;
+      padding: 20px;
+      max-width: 560px;
+      width: 92%;
+    }
+    dialog.ln-dialog::backdrop {
+      background: rgba(0, 0, 0, 0.35);
+    }
+  </style>
+<script>
+   (function(){try{var t=localStorage.getItem("sams.theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t);else if(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)document.documentElement.setAttribute("data-theme","dark");}catch(e){}})();
+  </script>
+<script src="../../js/sams-api-config.js"></script>
+<script src="../../js/sams-auth.js"></script>
+</link></link></link></head>
+<body data-sams-role="teacher" data-sams-section="lower-primary" data-teacher-section="lower-primary">
+<div class="dash">
+<aside class="sidebar">
+<a class="brand" href="../../index.html">
+<img alt="Sternfield logo" src="../../assets/images/logo.jpeg"/>
+<span>
+      STERNFIELD
+      <small>
+       College · SAMS
+      </small>
+</span>
+</a>
+<nav aria-label="Subject teacher navigation" class="sidenav"></nav>
+
+<div class="sidebar-footer" id="roleSidebarFooter"></div></aside>
+<main class="dashmain">
+<header class="topbar">
+<button aria-label="Toggle navigation" class="mobile" type="button">
+      ☰
+     </button>
+<b>
+      Subject Teacher Workspace
+     </b>
+<span class="pill">
+      Sternfield College
+     </span>
+</header>
+<div class="content">
+<div class="eyebrow">
+      Subject teacher
+     </div>
+<h1>
+      Lesson Notes
+     </h1>
+<p>
+      Save notes for your classes, open them later, rename them, or search when the list grows. Files stay on this browser until the school backend is connected.
+     </p>
+<section class="panel">
+<h3>
+       Add a note
+      </h3>
+<form class="ln-tools" id="noteForm">
+<div class="row">
+<label for="noteName">
+         Name
+        </label>
+<input id="noteName" maxlength="120" placeholder="e.g. Week 3 – Photosynthesis" required="" type="text"/>
+</div>
+<div class="row">
+<label for="noteSubject">
+         Subject
+        </label>
+<input id="noteSubject" list="subjectSuggestions" maxlength="80" placeholder="e.g. Biology" required="" type="text"/>
+<datalist id="subjectSuggestions">
+<option>
+          English Language
+         </option>
+<option>
+          Mathematics
+         </option>
+<option>
+          Biology
+         </option>
+<option>
+          Chemistry
+         </option>
+<option>
+          Physics
+         </option>
+<option>
+          Economics
+         </option>
+<option>
+          Government
+         </option>
+<option>
+          Literature in English
+         </option>
+<option>
+          Computer Science / ICT
+         </option>
+<option>
+          Geography
+         </option>
+</datalist>
+</div>
+<div class="row">
+<label for="noteClass">
+         Class / Arm (optional)
+        </label>
+<input id="noteClass" maxlength="40" placeholder="e.g. SS2A" type="text"/>
+</div>
+<div class="row">
+<label for="noteFile">
+         File (optional – any type)
+        </label>
+<input id="noteFile" type="file"/>
+</div>
+<div class="row">
+<label for="noteDesc">
+         Description (optional)
+        </label>
+<textarea id="noteDesc" maxlength="500" placeholder="Short note about the topic or week…"></textarea>
+</div>
+<div class="row">
+<button class="btn" type="submit">
+         Save note
+        </button>
+<button class="btn btn-secondary" style="margin-left:8px" type="reset">
+         Clear
+        </button>
+</div>
+<p class="status-note" id="formMsg" role="status">
+</p>
+</form>
+</section>
+<section class="panel">
+<h3>
+       Saved notes
+      </h3>
+<div class="ln-tools">
+<div class="row">
+<label for="searchInput">
+         Search
+        </label>
+<input id="searchInput" placeholder="Name, subject, description…" type="search"/>
+</div>
+<div class="row">
+<label for="filterSubject">
+         Subject
+        </label>
+<select id="filterSubject">
+<option value="">
+          All subjects
+         </option>
+</select>
+</div>
+<div class="row">
+<label for="sortBy">
+         Sort
+        </label>
+<select id="sortBy">
+<option value="newest">
+          Newest first
+         </option>
+<option value="oldest">
+          Oldest first
+         </option>
+<option value="name">
+          Name A–Z
+         </option>
+</select>
+</div>
+</div>
+<div id="notesList">
+</div>
+<p class="status-note" id="listMsg">
+</p>
+</section>
+</div>
+</main>
+</div>
+<!-- View note -->
+<dialog class="ln-dialog" id="viewDialog">
+<h3 id="viewTitle" style="margin-top:0">
+</h3>
+<div class="ln-line" id="viewMeta">
+</div>
+<div class="ln-desc" id="viewDesc">
+</div>
+<div class="ln-view-body" id="viewBody">
+</div>
+<div style="margin-top:14px">
+<a class="btn btn-secondary" download="" id="viewDownload" style="display:none;margin-right:8px">
+     Download file
+    </a>
+<button class="btn" id="viewClose" type="button">
+     Close
+    </button>
+</div>
+</dialog>
+<!-- Rename -->
+<dialog class="ln-dialog" id="renameDialog">
+<h3 style="margin-top:0">
+    Rename note
+   </h3>
+<div class="ln-tools">
+<div class="row">
+<label for="renameInput">
+      New name
+     </label>
+<input id="renameInput" maxlength="120" type="text"/>
+</div>
+</div>
+<div style="margin-top:12px">
+<button class="btn" id="renameSave" type="button">
+     Save
+    </button>
+<button class="btn btn-secondary" id="renameCancel" style="margin-left:8px" type="button">
+     Cancel
+    </button>
+</div>
+</dialog>
+<script src="../../js/dashboard.js">
+</script>
+<script src="../../js/sams-services.js">
+</script>
+<script>
+   (function () {
+    var STORE_KEY = "sams.teacher.lessonNotes.v1";
+    var MAX_BYTES = 1.4 * 1024 * 1024;
+
+    var form = document.getElementById("noteForm");
+    var formMsg = document.getElementById("formMsg");
+    var listEl = document.getElementById("notesList");
+    var listMsg = document.getElementById("listMsg");
+    var searchInput = document.getElementById("searchInput");
+    var filterSubject = document.getElementById("filterSubject");
+    var sortBy = document.getElementById("sortBy");
+
+    var viewDialog = document.getElementById("viewDialog");
+    var viewTitle = document.getElementById("viewTitle");
+    var viewMeta = document.getElementById("viewMeta");
+    var viewDesc = document.getElementById("viewDesc");
+    var viewBody = document.getElementById("viewBody");
+    var viewDownload = document.getElementById("viewDownload");
+
+    var renameDialog = document.getElementById("renameDialog");
+    var renameInput = document.getElementById("renameInput");
+    var renameId = null;
+
+    function loadNotes() {
+      try {
+        var rows = JSON.parse(localStorage.getItem(STORE_KEY) || "[]");
+        return Array.isArray(rows) ? rows : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveNotes(rows) {
+      localStorage.setItem(STORE_KEY, JSON.stringify(rows));
+    }
+
+    function uid() {
+      if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
+      return "ln-" + Date.now() + "-" + Math.random().toString(36).slice(2, 8);
+    }
+
+    function esc(s) {
+      return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+        return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+      });
+    }
+
+    function formatSize(n) {
+      if (n == null || n === 0) return "—";
+      if (n < 1024) return n + " B";
+      if (n < 1024 * 1024) return (n / 1024).toFixed(1) + " KB";
+      return (n / (1024 * 1024)).toFixed(2) + " MB";
+    }
+
+    function formatDate(iso) {
+      if (!iso) return "—";
+      try {
+        return new Date(iso).toLocaleDateString(undefined, {
+          year: "numeric",
+          month: "short",
+          day: "numeric"
+        });
+      } catch (e) {
+        return String(iso).slice(0, 10);
+      }
+    }
+
+    function readFile(file) {
+      return new Promise(function (resolve, reject) {
+        var reader = new FileReader();
+        reader.onload = function () { resolve(reader.result); };
+        reader.onerror = function () { reject(new Error("Could not read the file.")); };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      formMsg.textContent = "Saving…";
+      formMsg.className = "status-note";
+
+      var name = document.getElementById("noteName").value.trim();
+      var subject = document.getElementById("noteSubject").value.trim();
+      var classArm = document.getElementById("noteClass").value.trim();
+      var description = document.getElementById("noteDesc").value.trim();
+      var fileInput = document.getElementById("noteFile");
+      var file = fileInput.files && fileInput.files[0];
+
+      if (!name || !subject) {
+        formMsg.textContent = "Name and subject are required.";
+        formMsg.className = "status-note error";
+        return;
+      }
+
+      var note = {
+        id: uid(),
+        name: name,
+        subject: subject,
+        classArm: classArm,
+        description: description,
+        originalFileName: file ? file.name : "",
+        fileType: file ? (file.type || "") : "",
+        fileSize: file ? file.size : 0,
+        hasFile: false,
+        dataUrl: "",
+        createdAt: new Date().toISOString(),
+        updatedAt: new Date().toISOString()
+      };
+
+      function finish(msg) {
+        var rows = loadNotes();
+        rows.unshift(note);
+        try {
+          saveNotes(rows);
+        } catch (err) {
+          formMsg.textContent = "Browser storage is full. Remove older notes or use a smaller file.";
+          formMsg.className = "status-note error";
+          return;
+        }
+        form.reset();
+        formMsg.textContent = msg;
+        formMsg.className = "status-note success";
+        render();
+      }
+
+      if (!file) {
+        finish("Note saved.");
+        return;
+      }
+
+      if (file.size > MAX_BYTES) {
+        finish("Note saved. The file was too large to keep in the browser (about 1.4 MB max for preview). The name is stored; full files will work with the backend.");
+        return;
+      }
+
+      readFile(file).then(function (dataUrl) {
+        note.dataUrl = dataUrl;
+        note.hasFile = true;
+        finish("Note saved with file.");
+      }).catch(function (err) {
+        formMsg.textContent = err.message || "Could not read file.";
+        formMsg.className = "status-note error";
+      });
+    });
+
+    function filtered() {
+      var q = (searchInput.value || "").trim().toLowerCase();
+      var subj = filterSubject.value;
+      var sort = sortBy.value;
+      var rows = loadNotes();
+
+      if (subj) {
+        rows = rows.filter(function (n) { return n.subject === subj; });
+      }
+      if (q) {
+        rows = rows.filter(function (n) {
+          return [n.name, n.subject, n.description, n.originalFileName, n.classArm]
+            .join(" ")
+            .toLowerCase()
+            .indexOf(q) !== -1;
+        });
+      }
+
+      rows.sort(function (a, b) {
+        if (sort === "name") return (a.name || "").localeCompare(b.name || "");
+        if (sort === "oldest") return (a.createdAt || "").localeCompare(b.createdAt || "");
+        return (b.createdAt || "").localeCompare(a.createdAt || "");
+      });
+      return rows;
+    }
+
+    function fillSubjectFilter() {
+      var current = filterSubject.value;
+      var subjects = [];
+      loadNotes().forEach(function (n) {
+        if (n.subject && subjects.indexOf(n.subject) === -1) subjects.push(n.subject);
+      });
+      subjects.sort(function (a, b) { return a.localeCompare(b); });
+      filterSubject.innerHTML = '<option value="">All subjects</option>' +
+        subjects.map(function (s) {
+          return '<option value="' + esc(s) + '">' + esc(s) + "</option>";
+        }).join("");
+      if (subjects.indexOf(current) !== -1) filterSubject.value = current;
+    }
+
+    function render() {
+      fillSubjectFilter();
+      var rows = filtered();
+
+      if (!rows.length) {
+        listEl.innerHTML = '<div class="ln-empty">No notes yet. Add one above, or clear the search filters.</div>';
+        listMsg.textContent = "";
+        return;
+      }
+
+      listEl.innerHTML = rows.map(function (n) {
+        var fileLine = n.originalFileName
+          ? "File: " + esc(n.originalFileName) + " (" + formatSize(n.fileSize) + ")"
+          : "No file attached";
+        return (
+          '<div class="ln-box" data-id="' + esc(n.id) + '">' +
+            "<h4>" + esc(n.name) + "</h4>" +
+            '<p class="ln-line"><strong>Subject:</strong> ' + esc(n.subject) +
+              (n.classArm ? " &nbsp;·&nbsp; <strong>Class:</strong> " + esc(n.classArm) : "") +
+            "</p>" +
+            '<p class="ln-line"><strong>Added:</strong> ' + formatDate(n.createdAt) + "</p>" +
+            '<p class="ln-line">' + fileLine + "</p>" +
+            (n.description ? '<p class="ln-desc">' + esc(n.description) + "</p>" : "") +
+            '<div class="ln-btns">' +
+              '<button type="button" class="btn" data-act="view">View</button>' +
+              '<button type="button" class="btn btn-secondary" data-act="rename">Rename</button>' +
+              '<button type="button" class="btn btn-secondary" data-act="delete">Delete</button>' +
+            "</div>" +
+          "</div>"
+        );
+      }).join("");
+
+      listEl.querySelectorAll(".ln-box").forEach(function (box) {
+        var id = box.getAttribute("data-id");
+        box.querySelector('[data-act="view"]').addEventListener("click", function () { openView(id); });
+        box.querySelector('[data-act="rename"]').addEventListener("click", function () { openRename(id); });
+        box.querySelector('[data-act="delete"]').addEventListener("click", function () { deleteNote(id); });
+      });
+
+      listMsg.textContent = rows.length + (rows.length === 1 ? " note" : " notes");
+    }
+
+    function openView(id) {
+      var note = loadNotes().filter(function (n) { return n.id === id; })[0];
+      if (!note) return;
+
+      viewTitle.textContent = note.name || "Lesson note";
+      viewMeta.innerHTML =
+        "<strong>Subject:</strong> " + esc(note.subject) +
+        (note.classArm ? " &nbsp;·&nbsp; <strong>Class:</strong> " + esc(note.classArm) : "") +
+        " &nbsp;·&nbsp; <strong>Added:</strong> " + formatDate(note.createdAt);
+
+      viewDesc.textContent = note.description || "";
+      viewDesc.style.display = note.description ? "block" : "none";
+
+      viewBody.innerHTML = "";
+      viewDownload.style.display = "none";
+
+      if (note.hasFile && note.dataUrl) {
+        var type = (note.fileType || "").toLowerCase();
+        var name = note.originalFileName || note.name || "file";
+
+        viewDownload.href = note.dataUrl;
+        viewDownload.download = name;
+        viewDownload.style.display = "inline-block";
+
+        if (type.indexOf("image/") === 0) {
+          viewBody.innerHTML = '<img src="' + note.dataUrl + '" alt="' + esc(note.name) + '">';
+        } else if (type === "application/pdf") {
+          viewBody.innerHTML = '<iframe src="' + note.dataUrl + '" title="PDF preview"></iframe>';
+        } else if (type.indexOf("text/") === 0) {
+          // try to show text from data URL
+          try {
+            var base64 = note.dataUrl.split(",")[1] || "";
+            var text = decodeURIComponent(escape(atob(base64)));
+            viewBody.innerHTML = "<pre>" + esc(text) + "</pre>";
+          } catch (e) {
+            viewBody.innerHTML = "<p>This text file is attached. Use Download to open it.</p>";
+          }
+        } else {
+          viewBody.innerHTML =
+            "<p><strong>File:</strong> " + esc(name) + " (" + formatSize(note.fileSize) + ")</p>" +
+            "<p>Preview is not available for this file type. Use Download to open it on your device.</p>";
+        }
+      } else if (note.originalFileName) {
+        viewBody.innerHTML =
+          "<p>Original file name: <strong>" + esc(note.originalFileName) + "</strong></p>" +
+          "<p>The file content is not stored in this browser preview (size limit or no file was kept). It will be available when the backend is connected.</p>";
+      } else {
+        viewBody.innerHTML = "<p>No file was attached to this note.</p>";
+      }
+
+      viewDialog.showModal();
+    }
+
+    function openRename(id) {
+      var note = loadNotes().filter(function (n) { return n.id === id; })[0];
+      if (!note) return;
+      renameId = id;
+      renameInput.value = note.name || "";
+      renameDialog.showModal();
+      renameInput.focus();
+    }
+
+    function applyRename() {
+      var name = renameInput.value.trim();
+      if (!name || !renameId) return;
+      var rows = loadNotes();
+      for (var i = 0; i < rows.length; i++) {
+        if (rows[i].id === renameId) {
+          rows[i].name = name;
+          rows[i].updatedAt = new Date().toISOString();
+          break;
+        }
+      }
+      saveNotes(rows);
+      renameDialog.close();
+      renameId = null;
+      render();
+    }
+
+    function deleteNote(id) {
+      if (!confirm("Delete this note?")) return;
+      saveNotes(loadNotes().filter(function (n) { return n.id !== id; }));
+      render();
+    }
+
+    document.getElementById("viewClose").addEventListener("click", function () {
+      viewDialog.close();
+    });
+    document.getElementById("renameSave").addEventListener("click", applyRename);
+    document.getElementById("renameCancel").addEventListener("click", function () {
+      renameDialog.close();
+    });
+    renameInput.addEventListener("keydown", function (e) {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        applyRename();
+      }
+    });
+
+    searchInput.addEventListener("input", render);
+    filterSubject.addEventListener("change", render);
+    sortBy.addEventListener("change", render);
+
+    render();
+  })();
+  </script>
+<script src="../../js/theme.js">
+</script>
+<script>(function(){var s='college';try{s=localStorage.getItem('sams.activeSection')||'college'}catch(e){}var d=s+'-dashboard.html';document.querySelectorAll('.sidenav a').forEach(function(a){if(/dashboard\.html$/.test(a.getAttribute('href')||''))a.setAttribute('href',d)});})();</script><script src="../../js/section-sidebar.js"></script></body>
+</html>

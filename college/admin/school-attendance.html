@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>
+   Administrator · School Attendance
+  </title>
+<link href="../../assets/icons/favicon.ico" rel="icon" sizes="any"/>
+<link href="../../assets/icons/favicon-32.png" rel="icon" sizes="32x32" type="image/png"/>
+<link href="../../assets/icons/favicon-16.png" rel="icon" sizes="16x16" type="image/png"/>
+<link href="../../assets/icons/apple-touch-icon.png" rel="apple-touch-icon"/>
+<link href="../../css/style.css" rel="stylesheet">
+<link href="../../css/dashboard.css" rel="stylesheet">
+<link href="../../css/attendance.css" rel="stylesheet">
+<link href="../../css/enhance.css" rel="stylesheet">
+<script src="../../js/enhance.js"></script>
+<style>
+   .sub-card {
+      border:1px solid #e8dfe2; border-radius:10px; padding:14px 16px;
+      margin-bottom:10px; background:#fff;
+    }
+    .sub-card h4 { margin:0 0 6px; font-size:15px; color:#3a2430; }
+    .sub-card p { margin:3px 0; font-size:13px; color:#6c6670; }
+    .sub-card .btn { margin-top:10px; }
+    .filter-row {
+      display:flex; flex-wrap:wrap; gap:10px; align-items:end; margin:12px 0 16px;
+    }
+    .filter-row label {
+      display:flex; flex-direction:column; gap:4px;
+      font-size:12px; font-weight:700; color:#675b60;
+    }
+    .filter-row select, .filter-row input {
+      min-height:40px; padding:8px 10px; border:1px solid #ddd;
+      border-radius:8px; font:inherit; min-width:140px;
+    }
+    .status-pills { display:flex; flex-wrap:wrap; gap:8px; margin:10px 0 14px; }
+    .status-pills button {
+      border:1px solid #e8dfe2; background:#fff; border-radius:999px;
+      padding:8px 14px; font-size:13px; font-weight:700; cursor:pointer;
+    }
+    .status-pills button.active { background:#7f1d35; color:#fff; border-color:#7f1d35; }
+    .hidden { display:none !important; }
+  </style>
+<script>
+   (function(){try{var t=localStorage.getItem("sams.theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t);else if(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)document.documentElement.setAttribute("data-theme","dark");}catch(e){}})();
+  </script>
+<script src="../../js/sams-api-config.js"></script>
+<script src="../../js/sams-auth.js"></script>
+</link></link></link></link></head>
+<body data-admin-section="college" data-sams-role="admin" data-sams-section="college">
+<div class="dash">
+<aside class="sidebar">
+<a class="brand" href="../../index.html">
+<img alt="Sternfield logo" src="../../assets/images/logo.jpeg"/>
+<span>
+      STERNFIELD
+      <small>
+       College · SAMS
+      </small>
+</span>
+</a>
+<nav class="sidenav"></nav>
+
+<div class="sidebar-footer" id="roleSidebarFooter"></div></aside>
+<main class="dashmain">
+<header class="topbar">
+<button aria-label="Toggle navigation" class="mobile" type="button">
+      ☰
+     </button>
+<b>
+      Administrator Workspace
+     </b>
+<span class="pill">
+      Sternfield College
+     </span>
+</header>
+<div class="content">
+<div class="eyebrow">
+      Administrator
+     </div>
+<h1>
+      School Attendance
+     </h1>
+<p>
+      Only
+      <strong>
+       Class Teacher
+      </strong>
+      attendance is shown here. See how many students are present, absent, late or excused, which class each student belongs to, and open any class register for full detail.
+     </p>
+<p class="status-note" id="pageStatus">
+      Loading class attendance…
+     </p>
+<section class="panel" id="listPanel">
+<h3>
+       Filter class registers
+      </h3>
+<div class="filter-row">
+<label>
+        Class
+        <select id="filterClass">
+<option value="">
+          All classes
+         </option>
+<option value="JS1">
+          JS1
+         </option>
+<option value="JS2">
+          JS2
+         </option>
+<option value="JS3">
+          JS3
+         </option>
+<option value="SS1">
+          SS1
+         </option>
+<option value="SS2">
+          SS2
+         </option>
+<option value="SS3">
+          SS3
+         </option>
+</select>
+</label>
+<label>
+        Arm
+        <select id="filterArm">
+<option value="">
+          All arms
+         </option>
+<option value="Apex">
+          Apex
+         </option>
+<option value="Crest">
+          Crest
+         </option>
+<option value="Zenith">
+          Zenith
+         </option>
+<option value="Peak">
+          Peak
+         </option>
+</select>
+</label>
+<label>
+        Date
+        <input id="filterDate" type="date"/>
+</label>
+<label>
+        Teacher name
+        <input id="filterTeacher" placeholder="Search teacher…" type="search"/>
+</label>
+<label>
+        Search
+        <input id="filterSearch" placeholder="Class, arm, session…" type="search"/>
+</label>
+<button class="btn" id="filterApply" type="button">
+        Apply
+       </button>
+<button class="btn btn-secondary" id="filterClear" type="button">
+        Clear
+       </button>
+</div>
+<h3>
+       School attendance for the selected date
+      </h3>
+<div class="stats attendance-stat-cards" style="margin-bottom:12px">
+<article class="stat">
+        Present
+        <strong id="sumPresent">
+         0
+        </strong>
+</article>
+<article class="stat">
+        Absent
+        <strong id="sumAbsent">
+         0
+        </strong>
+</article>
+<article class="stat">
+        Late
+        <strong id="sumLate">
+         0
+        </strong>
+</article>
+<article class="stat">
+        Excused
+        <strong id="sumExcused">
+         0
+        </strong>
+</article>
+<article class="stat">
+        Classes reported
+        <strong id="sumClasses">
+         0
+        </strong>
+</article>
+</div>
+<h3 style="margin-top:18px">
+       By class
+      </h3>
+<div id="classBreakdown">
+</div>
+<h3 style="margin-top:22px">
+       Students · who is present, absent, late or excused
+      </h3>
+<div class="status-pills">
+<button class="active" data-sfilter="ALL" type="button">
+        All (<span>0</span>)
+       </button>
+<button data-sfilter="P" type="button">
+        Present (<span>0</span>)
+       </button>
+<button data-sfilter="A" type="button">
+        Absent (<span>0</span>)
+       </button>
+<button data-sfilter="L" type="button">
+        Late (<span>0</span>)
+       </button>
+<button data-sfilter="E" type="button">
+        Excused (<span>0</span>)
+       </button>
+</div>
+<div class="filter-row">
+<label>
+        Search student
+        <input id="studentSearch" placeholder="Name, admission no. or class…" type="search"/>
+</label>
+</div>
+<div id="studentRows">
+</div>
+<h3 style="margin-top:22px">
+       Class registers
+      </h3>
+<div id="classSubmissionList">
+</div>
+</section>
+<section class="panel hidden" id="detailPanel">
+<h3 id="detailTitle">
+       Class attendance detail
+      </h3>
+<div class="stats attendance-stat-cards" style="margin-bottom:12px">
+<article class="stat">
+        Present
+        <strong id="adminPresent">
+         0
+        </strong>
+</article>
+<article class="stat">
+        Absent
+        <strong id="adminAbsent">
+         0
+        </strong>
+</article>
+<article class="stat">
+        Late
+        <strong id="adminLate">
+         0
+        </strong>
+</article>
+<article class="stat">
+        Excused
+        <strong id="adminExcused">
+         0
+        </strong>
+</article>
+<article class="stat">
+        Showing
+        <strong id="adminRecords">
+         0
+        </strong>
+</article>
+</div>
+<div class="status-pills">
+<button class="active" data-status="ALL" type="button">
+        All
+       </button>
+<button data-status="P" type="button">
+        Present
+       </button>
+<button data-status="A" type="button">
+        Absent
+       </button>
+<button data-status="L" type="button">
+        Late
+       </button>
+<button data-status="E" type="button">
+        Excused
+       </button>
+</div>
+<div class="filter-row">
+<label>
+        Search student
+        <input id="detailSearch" placeholder="Name or admission no." type="search"/>
+</label>
+</div>
+<div id="detailRows">
+</div>
+<button class="btn btn-secondary" id="backToList" style="margin-top:12px" type="button">
+       Back to list
+      </button>
+</section>
+</div>
+</main>
+</div>
+<script src="../../js/dashboard.js">
+</script>
+<script src="../../js/sams-services.js">
+</script>
+<script src="../../js/admin-attendance.js">
+</script>
+<script src="../../js/theme.js">
+</script>
+<script>(function(){var s='college';try{s=localStorage.getItem('sams.activeSection')||'college'}catch(e){}var d=s==='college'?'college-dashboard.html':s+'-dashboard.html';document.querySelectorAll('.sidenav a').forEach(function(a){if(/dashboard\.html$/.test(a.getAttribute('href')||''))a.setAttribute('href',d)});})();</script><script>(function(){var section='college';try{section=localStorage.getItem('sams.activeSection')||'college'}catch(e){}var classes={preschool:['Grade','Prep 1','Prep 2','Nursery 1','Nursery 2'],'lower-primary':['Primary 1','Primary 2'],'upper-primary':['Primary 3','Primary 4','Primary 5','Primary 6'],college:['JS1','JS2','JS3','SS1','SS2','SS3']}[section]||['JS1','JS2','JS3','SS1','SS2','SS3'];var select=document.getElementById('filterClass');if(select){var all=section!=='college'&&select.id==='filterClass';select.innerHTML=(all?'<option value="">All classes</option>':'')+classes.map(function(c){return '<option value="'+c+'">'+c+'</option>'}).join('')}})();</script><script src="../../js/section-sidebar.js"></script></body>
+</html>

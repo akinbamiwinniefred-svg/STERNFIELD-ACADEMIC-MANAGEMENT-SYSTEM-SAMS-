@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>College Administrator · SAMS</title>
+<link href="../../assets/icons/favicon.ico" rel="icon" sizes="any"/>
+<link href="../../assets/icons/favicon-32.png" rel="icon" sizes="32x32" type="image/png"/>
+<link href="../../assets/icons/favicon-16.png" rel="icon" sizes="16x16" type="image/png"/>
+<link href="../../assets/icons/apple-touch-icon.png" rel="apple-touch-icon"/>
+<link href="../../css/style.css" rel="stylesheet">
+<link href="../../css/dashboard.css" rel="stylesheet">
+<link href="../../css/enhance.css" rel="stylesheet">
+<script src="../../js/enhance.js"></script>
+<script>
+   (function(){try{var t=localStorage.getItem("sams.theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t);else if(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)document.documentElement.setAttribute("data-theme","dark");}catch(e){}})();
+  </script>
+<script src="../../js/sams-api-config.js"></script>
+<script src="../../js/sams-auth.js"></script>
+</link></link></link></head>
+<body data-admin-section="college" data-sams-role="admin" data-sams-section="college">
+<script>try{localStorage.setItem("sams.activeSection","college")}catch(e){}</script>
+<div class="dash">
+<aside class="sidebar">
+<a class="brand" href="../../index.html">
+<img src="../../assets/images/logo.jpeg"/>
+<span>
+      STERNFIELD
+      <small>
+       College · SAMS
+      </small>
+</span>
+</a>
+<nav class="sidenav"></nav>
+
+<div class="sidebar-footer" id="roleSidebarFooter"></div></aside>
+<main class="dashmain">
+<header class="topbar">
+<button class="mobile">
+      ☰
+     </button>
+<b id="adminWorkspaceTitle">
+      Administrator Workspace
+     </b>
+<span class="pill" id="adminSectionPill">
+      Sternfield College
+     </span>
+</header>
+<div class="content">
+<div>
+<div class="eyebrow" id="adminSectionEyebrow">
+       Administrator workspace
+      </div>
+<h1 id="adminWelcomeTitle">
+       {label} Administration
+      </h1>
+<p id="adminWelcomeText">
+       {intro}
+      </p>
+</div>
+<section class="panel section-context-panel"><div class="eyebrow">College administration</div><h2>College Learning &amp; Administration</h2><p>Manage junior and senior secondary classes, subject-based teaching, examination and test results, attendance, staff and school communication.</p><p><strong>College classes: JS1, JS2, JS3, SS1, SS2 and SS3.</strong></p></section>
+<section class="panel" id="sectionAnnouncementPanel" style="margin:22px 0">
+<div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><span aria-hidden="true" style="font-size:26px">📣</span><div><h2 style="margin:0">College Announcements</h2><p style="margin:4px 0 0;color:var(--muted)">Create and manage announcements for {label}.</p></div></div>
+<form id="sectionAnnouncementForm" style="margin-top:18px;display:grid;gap:10px;max-width:760px">
+<label for="sectionAnnouncementTitle">Announcement title</label><input id="sectionAnnouncementTitle" maxlength="120" placeholder="e.g. Resumption notice" required="" style="padding:12px;border:1px solid var(--line);border-radius:9px"/>
+<label for="sectionAnnouncementText">Message</label><textarea id="sectionAnnouncementText" maxlength="3000" placeholder="Write the announcement for this section…" required="" rows="4" style="padding:12px;border:1px solid var(--line);border-radius:9px"></textarea>
+<label for="sectionAnnouncementPriority">Priority</label><select id="sectionAnnouncementPriority" style="padding:11px;border:1px solid var(--line);border-radius:9px;max-width:240px"><option value="normal">Normal</option><option value="important">Important</option><option value="urgent">Urgent</option></select>
+<div><button class="btn" type="submit"><span aria-hidden="true">📨</span> Publish announcement</button><span id="sectionAnnouncementStatus" role="status" style="margin-left:10px"></span></div>
+</form>
+<div style="margin-top:22px"><h3>Recent announcements</h3><div aria-live="polite" id="sectionAnnouncementHistory">No announcements published yet.</div></div>
+</section>
+<section class="panel admin-calendar-preview" style="margin:20px 0"><div style="display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap"><div><div class="eyebrow">SCHOOL DATES</div><h2 style="margin:0">Calendar at a glance</h2><p style="margin:4px 0 0">Your school calendar is available here and on the full calendar page.</p></div><a class="btn btn-secondary" href="school-calendar.html">Open full calendar →</a></div><div class="calendar-toolbar" style="margin-top:16px"><button aria-label="Previous month" class="btn btn-secondary" id="adminCalPrev" type="button">←</button><b id="adminCalTitle"></b><button aria-label="Next month" class="btn btn-secondary" id="adminCalNext" type="button">→</button><button class="btn btn-secondary" id="adminCalToday" type="button">Today</button></div><div class="calendar-grid" id="adminCalGrid"></div><p class="status-note" id="adminCalStatus" role="status">Loading calendar…</p></section>
+<div class="feature-grid">
+<article class="feature-card">
+<div aria-hidden="true" class="feature-icon"><svg aria-hidden="true" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="m8 12 3 3 5-6"></path></svg></div>
+<h3>Examination &amp; Test Results</h3>
+<p>Review results sent by teachers, approve them, then publish them to students in one click.</p>
+<div class="feature-actions"><a class="btn" href="publish-results.html">Examination results</a><a class="btn btn-secondary" href="publish-test-results.html">Test results</a></div>
+</article>
+<article class="feature-card">
+<div aria-hidden="true" class="feature-icon"><svg aria-hidden="true" viewbox="0 0 24 24"><rect height="18" rx="2" width="14" x="5" y="4"></rect><path d="M9 4V2h6v2M8 10h8M8 14h8M8 18h5"></path></svg></div>
+<h3>School Attendance</h3>
+<p>See how many students are present, absent, late or excused today, and which students are in each class.</p>
+<div class="feature-actions"><a class="btn" href="school-attendance.html">Open attendance</a></div>
+</article>
+<article class="feature-card">
+<div aria-hidden="true" class="feature-icon"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="m2 9 10-5 10 5-10 5L2 9Z"></path><path d="M6 11v5c4 3 8 3 12 0v-5M22 9v7"></path></svg></div>
+<h3>Student Directory</h3>
+<p>Keep a list of students. Search by name, admission number or class.</p>
+<div class="feature-actions"><a class="btn" href="student-directory.html">Open students</a></div>
+</article>
+<article class="feature-card">
+<div aria-hidden="true" class="feature-icon"><svg aria-hidden="true" viewbox="0 0 24 24"><circle cx="8" cy="8" r="3"></circle><path d="M2 20a6 6 0 0 1 12 0M16 5h6v10h-6zM17 8h4M17 11h3M16 19h6"></path></svg></div>
+<h3>Staff Directory</h3>
+<p>Keep a list of teachers and staff with their role, subject and contact details.</p>
+<div class="feature-actions"><a class="btn" href="staff-directory.html">Open staff</a></div>
+</article>
+<article class="feature-card">
+<div aria-hidden="true" class="feature-icon"><svg aria-hidden="true" viewbox="0 0 24 24"><rect height="16" rx="2" width="18" x="3" y="5"></rect><path d="M16 3v4M8 3v4M3 10h18M8 14h2M14 14h2M8 17h2"></path></svg></div>
+<h3>School Calendar</h3>
+<p>Add school events and dates. Teachers and students can see them.</p>
+<div class="feature-actions"><a class="btn" href="school-calendar.html">Open calendar</a></div>
+</article>
+<article class="feature-card">
+<div aria-hidden="true" class="feature-icon"><svg aria-hidden="true" viewbox="0 0 24 24"><circle cx="12" cy="8" r="4"></circle><path d="M4 21a8 8 0 0 1 16 0"></path></svg></div>
+<h3>My Profile</h3>
+<p>View your administrator profile. Editing opens once secure sign-in is connected.</p>
+<div class="feature-actions"><a class="btn" href="my-profile.html">Open profile</a></div>
+</article>
+</div>
+</div>
+</main>
+</div>
+<script src="../../js/dashboard.js">
+</script>
+<script src="../../js/sams-services.js">
+</script>
+<script>
+  (function(){
+    var names={preschool:'Preschool', 'lower-primary':'Lower Primary', 'upper-primary':'Upper Primary', college:'College'};
+    var section=document.body.getAttribute('data-admin-section')||'college';try{localStorage.setItem('sams.activeSection',section)}catch(e){}
+    if(!names[section]) section='college';
+    var label=names[section], key='sams.announcements.'+section;
+    document.getElementById('adminWorkspaceTitle').textContent=label+' Administrator Workspace';
+    document.getElementById('adminSectionPill').textContent=label;
+    document.getElementById('adminSectionEyebrow').textContent=label+' administrator workspace';
+    document.getElementById('adminWelcomeTitle').textContent='Welcome to '+label+' Admin';
+    document.getElementById('adminWelcomeText').textContent='Manage '+label.toLowerCase()+' records, staff, learners and announcements from this workspace.';
+    var form=document.getElementById('sectionAnnouncementForm'), history=document.getElementById('sectionAnnouncementHistory'), status=document.getElementById('sectionAnnouncementStatus');
+    function read(){try{return JSON.parse(localStorage.getItem(key)||'[]')}catch(e){return []}}
+    function safe(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+    function render(){var items=read();history.innerHTML=items.length?items.map(function(m,i){return '<article style="padding:13px 0;border-top:1px solid var(--line)"><div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap"><strong>'+safe(m.title)+'</strong><small>'+new Date(m.createdAt).toLocaleString()+' · '+safe(m.priority)+'</small><button class="btn btn-secondary" type="button" data-delete-dashboard-broadcast="'+i+'">Delete</button></div><p>'+safe(m.message)+'</p></article>'}).join(''):'No announcements published for '+label+' yet.';}
+    form.addEventListener('submit',function(e){e.preventDefault();var item={id:Date.now(),title:document.getElementById('sectionAnnouncementTitle').value.trim(),message:document.getElementById('sectionAnnouncementText').value.trim(),priority:document.getElementById('sectionAnnouncementPriority').value,createdAt:new Date().toISOString(),section:section};if(!item.title||!item.message)return;var items=read();items.unshift(item);try{localStorage.setItem(key,JSON.stringify(items));form.reset();status.textContent='Announcement published for '+label+'.';status.style.color='#167647';render();}catch(err){status.textContent='Could not save this announcement in this browser.';status.style.color='#b42318';}});
+    history.addEventListener('click',function(e){var button=e.target.closest('[data-delete-dashboard-broadcast]');if(!button)return;var index=Number(button.getAttribute('data-delete-dashboard-broadcast')),items=read();if(!Number.isInteger(index)||index<0||index>=items.length)return;if(!window.confirm('Delete this announcement?'))return;items.splice(index,1);localStorage.setItem(key,JSON.stringify(items));status.textContent='Announcement deleted.';render();});
+    render();
+  })();
+  </script>
+<script>(function(){var names=['January','February','March','April','May','June','July','August','September','October','November','December'],now=new Date();now.setDate(1);var events=[];var $=id=>document.getElementById(id);function key(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}function esc(v){return String(v||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}function render(){if(!$('adminCalGrid'))return;$('adminCalTitle').textContent=names[now.getMonth()]+' '+now.getFullYear();var first=new Date(now.getFullYear(),now.getMonth(),1),offset=(first.getDay()+6)%7,total=new Date(now.getFullYear(),now.getMonth()+1,0).getDate(),html=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(x=>'<div class="calendar-day-name">'+x+'</div>').join('');for(var i=0;i<42;i++){var day=i-offset+1,d=day<1?new Date(now.getFullYear(),now.getMonth(),day):day>total?new Date(now.getFullYear(),now.getMonth()+1,day-total):new Date(now.getFullYear(),now.getMonth(),day),muted=d.getMonth()!==now.getMonth(),list=events.filter(e=>e.date===key(d));html+='<div class="calendar-cell '+(muted?'muted':'')+'"><div class="calendar-date">'+d.getDate()+'</div>'+list.map(e=>'<span class="calendar-event">'+esc(e.title)+'</span>').join('')+'</div>'}$('adminCalGrid').innerHTML=html}document.addEventListener('DOMContentLoaded',async function(){try{if(window.SAMS&&SAMS.getCalendar){events=await SAMS.getCalendar();$('adminCalStatus').textContent='Calendar saved in this browser preview until the backend is connected.'}else $('adminCalStatus').textContent='Open the full calendar to manage school dates.'}catch(e){$('adminCalStatus').textContent='Calendar preview could not load: '+e.message}render();$('adminCalPrev').onclick=function(){now.setMonth(now.getMonth()-1);render()};$('adminCalNext').onclick=function(){now.setMonth(now.getMonth()+1);render()};$('adminCalToday').onclick=function(){now=new Date();now.setDate(1);render()}})})();</script>
+<script src="../../js/theme.js">
+</script>
+<script src="../../js/section-sidebar.js"></script></body>
+</html>

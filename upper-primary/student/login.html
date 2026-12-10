@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>
+   Student login | SAMS
+  </title>
+<link href="../../assets/icons/favicon.ico" rel="icon" sizes="any"/>
+<link href="../../assets/icons/favicon-32.png" rel="icon" sizes="32x32" type="image/png"/>
+<link href="../../assets/icons/favicon-16.png" rel="icon" sizes="16x16" type="image/png"/>
+<link href="../../assets/icons/apple-touch-icon.png" rel="apple-touch-icon"/>
+<link href="../../css/style.css" rel="stylesheet">
+<link href="../../css/enhance.css" rel="stylesheet">
+<script src="../../js/enhance.js"></script>
+<script>
+   (function(){try{var t=localStorage.getItem("sams.theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t);else if(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)document.documentElement.setAttribute("data-theme","dark");}catch(e){}})();
+  </script>
+</link></link></head>
+<body data-sams-role="student" data-sams-section="upper-primary" data-student-section="upper-primary">
+<main class="auth">
+<section class="authvisual">
+<div>
+<div class="eyebrow" style="color:#ffe1e5">
+      STERNFIELD COLLEGE
+     </div>
+<h1>
+      Raising Global Leaders.
+     </h1>
+<p style="color:white">
+      Your school community, connected.
+     </p>
+</div>
+</section>
+<section class="authpanel">
+<div class="authbox">
+<a href="../../portal.html">
+      ← Back to Portal
+     </a>
+<p class="eyebrow">
+      Student portal
+     </p>
+<h1>
+      Welcome back
+     </h1>
+<p>
+      Sign in to continue to your workspace.
+     </p>
+<form data-auth="">
+<div class="field">
+<label>
+        Admission number
+       </label>
+<input placeholder="Admission number" required=""/>
+</div>
+<div class="field">
+<label>
+        Email address
+       </label>
+<input placeholder="name@example.com" required="" type="email"/>
+</div>
+<div class="field">
+<label>
+        Password
+       </label>
+<div style="display:flex;gap:7px">
+<input id="pw" minlength="8" placeholder="Password" required="" type="password"/>
+<button class="alt" data-show="pw" type="button">
+         Show
+        </button>
+</div>
+</div>
+<p>
+<label>
+<input type="checkbox"/>
+        Remember me
+       </label>
+<a href="#" onclick="alert('Password reset will be connected to the backend.');return false" style="color:#C8102E">
+        Forgot password?
+       </a>
+</p>
+<p class="message" role="status">
+</p>
+<button style="width:100%" type="submit">
+       Sign in →
+      </button>
+</form>
+<p style="text-align:center">
+      Don't have an account?
+      <a href="signup.html" style="color:#C8102E;font-weight:bold">
+       Sign up
+      </a>
+</p>
+<small>
+      Local demo accounts work in this browser tab. Secure shared authentication will be handled by the backend.
+     </small>
+</div>
+</section>
+</main>
+<script src="../../js/sams-api-config.js"></script>
+<script>(function(){var q=new URLSearchParams(location.search),s=q.get('section');if(s){try{localStorage.setItem('sams.activeSection',s)}catch(e){}document.querySelectorAll('a[href="../../portal.html"]').forEach(function(a){a.href='../../section-access.html?section='+encodeURIComponent(s)});var signup=document.querySelector('a[href="signup.html"]'),signin=document.querySelector('a[href="login.html"]');if(signup){var u=new URL(signup.href);u.searchParams.set('section',s);if(q.get('role'))u.searchParams.set('role',q.get('role'));signup.href=u.pathname+u.search}if(signin){var v=new URL(signin.href);v.searchParams.set('section',s);if(q.get('role'))v.searchParams.set('role',q.get('role'));signin.href=v.pathname+v.search}}})();</script>
+<script src="../../js/main.js">
+</script>
+<script src="../../js/theme.js">
+</script>
+</body>
+</html>

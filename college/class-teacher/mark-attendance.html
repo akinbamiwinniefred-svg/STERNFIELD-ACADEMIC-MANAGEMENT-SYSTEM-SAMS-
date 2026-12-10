@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>
+   Class Attendance Register | Sternfield SAMS
+  </title>
+<link href="../../assets/icons/favicon.ico" rel="icon" sizes="any"/>
+<link href="../../assets/icons/favicon-32.png" rel="icon" sizes="32x32" type="image/png"/>
+<link href="../../assets/icons/favicon-16.png" rel="icon" sizes="16x16" type="image/png"/>
+<link href="../../assets/icons/apple-touch-icon.png" rel="apple-touch-icon"/>
+<link href="../../css/style.css" rel="stylesheet">
+<link href="../../css/dashboard.css" rel="stylesheet">
+<link href="../../css/attendance.css" rel="stylesheet">
+<link href="../../css/enhance.css" rel="stylesheet">
+<script src="../../js/enhance.js"></script>
+<script>
+   (function(){try{var t=localStorage.getItem("sams.theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t);else if(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)document.documentElement.setAttribute("data-theme","dark");}catch(e){}})();
+  </script>
+<script src="../../js/sams-api-config.js"></script>
+<script src="../../js/sams-auth.js"></script>
+</link></link></link></link></head>
+<body data-sams-role="class-teacher" data-sams-section="college" data-teacher-section="college">
+<div class="dash">
+<aside class="sidebar">
+<a class="brand" href="../../index.html">
+<img alt="Sternfield logo" src="../../assets/images/logo.jpeg"/>
+<span>
+      STERNFIELD
+      <small>
+       College · SAMS
+      </small>
+</span>
+</a>
+<nav aria-label="Class teacher navigation" class="sidenav"></nav>
+
+<div class="sidebar-footer" id="roleSidebarFooter"></div></aside>
+<main class="dashmain">
+<header class="topbar">
+<button aria-label="Toggle navigation" class="mobile">
+      ☰
+     </button>
+<b>
+      Class Teacher Workspace
+     </b>
+<span class="pill">
+      Sternfield College
+     </span>
+</header>
+<div class="content">
+<div class="eyebrow">
+      CLASS TEACHER
+     </div>
+<h1>
+      Class Attendance Register
+     </h1>
+<p>
+      One continuous register for the whole term. Select a student's daily box to cycle through Present, Absent and Late.
+     </p>
+<section class="panel">
+<div class="ct-toolbar">
+<div class="ct-field wide">
+<label for="ct-teacher">
+         Class teacher's name
+        </label>
+<input id="ct-teacher" placeholder="Enter teacher's full name" type="text"/>
+</div>
+<div class="ct-field">
+<label for="ct-class">
+         Class
+        </label>
+<select id="ct-class">
+<option value="JS1">
+          JS1
+         </option>
+<option value="JS2">
+          JS2
+         </option>
+<option value="JS3">
+          JS3
+         </option>
+<option value="SS1">
+          SS1
+         </option>
+<option value="SS2">
+          SS2
+         </option>
+<option value="SS3">
+          SS3
+         </option>
+</select>
+</div>
+<div class="ct-field">
+<label for="ct-arm">
+         Arm
+        </label>
+<select id="ct-arm">
+<option value="Apex">
+          Apex
+         </option>
+<option value="Crest">
+          Crest
+         </option>
+<option value="Zenith">
+          Zenith
+         </option>
+<option value="Peak">
+          Peak
+         </option>
+</select>
+</div>
+<div class="ct-field">
+<label for="ct-term">
+         Term
+        </label>
+<select id="ct-term">
+<option value="1">
+          First Term
+         </option>
+<option value="2">
+          Second Term
+         </option>
+<option value="3">
+          Third Term
+         </option>
+</select>
+</div>
+<div class="ct-field">
+<label for="ct-session">
+         Academic session
+        </label>
+<input id="ct-session" placeholder="2026/2027" value="2026/2027"/>
+</div>
+<div class="ct-field">
+<label for="ct-start">
+         First attendance date
+        </label>
+<input id="ct-start" type="date"/>
+</div>
+<div class="ct-field">
+<label for="ct-weeks">
+         Number of weeks
+        </label>
+<input id="ct-weeks" max="20" min="1" type="number" value="13"/>
+</div>
+<button class="btn" id="ct-load" type="button">
+        Load / Create Register
+       </button>
+</div>
+<p class="ct-note">
+       The number of weeks and starting date can be adjusted to match the school's term. Saturday and Sunday are skipped. Click a daily box repeatedly: blank → P → A → L → blank.
+      </p>
+<div hidden="" id="ct-register-area">
+<div class="ct-sheet" id="ct-print-area">
+<div class="ct-sheet-head">
+<h2>
+          STERNFIELD COLLEGE
+         </h2>
+<p>
+          RAISING GLOBAL LEADERS · CLASS ATTENDANCE REGISTER
+         </p>
+</div>
+<div class="ct-meta" id="ct-meta">
+</div>
+<div class="ct-legend">
+<span>
+<b style="background:#dcfce7;color:#166534">
+           P
+          </b>
+          Present
+         </span>
+<span>
+<b style="background:#fee2e2;color:#991b1b">
+           A
+          </b>
+          Absent
+         </span>
+<span>
+<b style="background:#ffedd5;color:#9a3412">
+           L
+          </b>
+          Late
+         </span>
+<span>
+          Blank = Not marked
+         </span>
+</div>
+<div class="ct-grid-wrap">
+<table class="ct-register" id="ct-table">
+<thead id="ct-head">
+</thead>
+<tbody id="ct-body">
+</tbody>
+<tfoot id="ct-foot">
+</tfoot>
+</table>
+</div>
+<div class="ct-student-tools">
+<div class="ct-field">
+<label for="ct-new-name">
+           Student's full name
+          </label>
+<input id="ct-new-name" placeholder="Enter student's name"/>
+</div>
+<div class="ct-field">
+<label for="ct-new-adm">
+           Admission number
+          </label>
+<input id="ct-new-adm" placeholder="Enter admission number"/>
+</div>
+<button class="btn" id="ct-add-student" type="button">
+          Add Student
+         </button>
+<button class="btn btn-secondary" id="ct-add-blank" type="button">
+          +5 Blank Rows
+         </button>
+</div>
+<p class="ct-note">
+         Edit a student's name or admission number directly in the register. Blank rows are placeholders and are not counted as students until a name is entered.
+        </p>
+<div class="ct-bottom">
+<div class="ct-total">
+<span>
+           Total students on roll
+          </span>
+<strong id="ct-onroll">
+           0
+          </strong>
+</div>
+<div class="ct-total">
+<span>
+           Total present marks
+          </span>
+<strong id="ct-present">
+           0
+          </strong>
+</div>
+<div class="ct-total">
+<span>
+           Total absent marks
+          </span>
+<strong id="ct-absent">
+           0
+          </strong>
+</div>
+<div class="ct-total">
+<span>
+           Total late marks
+          </span>
+<strong id="ct-late">
+           0
+          </strong>
+</div>
+<div class="ct-total">
+<span>
+           Total excused marks
+          </span>
+<strong id="ct-excused">
+           0
+          </strong>
+</div>
+</div>
+<div class="ct-comments">
+<label for="ct-comments">
+          Class teacher's comments / remarks
+         </label>
+<textarea id="ct-comments" placeholder="Enter comments or observations for this register..."></textarea>
+</div>
+<div class="ct-signature">
+<span>
+          Class Teacher:
+          <strong id="ct-signature-name">
+           ________________
+          </strong>
+</span>
+<span>
+          Signature: ____________________
+         </span>
+<span>
+          Date submitted:
+          <strong id="ct-submitted-date">
+           —
+          </strong>
+</span>
+</div>
+</div>
+<div class="ct-actions">
+<button class="btn btn-secondary" id="ct-save" type="button">
+         Save Register
+        </button>
+<button class="btn" id="ct-submit" type="button">
+         Submit Attendance to Admin
+        </button>
+<button class="btn btn-secondary" id="ct-print" type="button">
+         Print Register
+        </button>
+</div>
+</div>
+<p aria-live="polite" class="ct-note" id="ct-status">
+</p>
+<section class="ct-history" id="ct-history">
+<h3>
+        Previous attendance records
+       </h3>
+<p class="ct-note">
+        Previously saved daily marks remain available here for this class and term.
+       </p>
+<div class="ct-history-list" id="ct-history-list">
+</div>
+</section>
+</section>
+</div>
+</main>
+</div>
+<script src="../../js/dashboard.js">
+</script>
+<script src="../../js/sams-services.js">
+</script>
+<script>
+   (function(){
+  "use strict";
+  const section=(function(){try{return localStorage.getItem("sams.activeSection")||"college"}catch(e){return "college"}})();
+  const KEY=`sams.class.attendance.registers.${section}.v2`;
+  const $=id=>document.getElementById(id);
+  let state=null, dates=[];
+  function read(key,fallback){try{return JSON.parse(localStorage.getItem(key))??fallback}catch(e){return fallback}}
+  function write(key,val){localStorage.setItem(key,JSON.stringify(val))}
+  function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+  function isoLocal(d){return [d.getFullYear(),String(d.getMonth()+1).padStart(2,"0"),String(d.getDate()).padStart(2,"0")].join("-")}
+  function buildDates(start,weeks){
+    const out=[],d=new Date(start+"T12:00:00");
+    while(d.getDay()===0||d.getDay()===6)d.setDate(d.getDate()+1);
+    for(let i=0;i<weeks*5;i++){while(d.getDay()===0||d.getDay()===6)d.setDate(d.getDate()+1);out.push(isoLocal(d));d.setDate(d.getDate()+1)}
+    return out;
+  }
+  function classKey(){return $("ct-class").value+"|"+$("ct-arm").value+"|"+$("ct-term").value+"|"+$("ct-session").value}
+  function blankStudent(){return {id:"student-"+Date.now()+"-"+Math.random().toString(36).slice(2,8),name:"",adm:"",sex:"",marks:{}}}
+  function isRealStudent(st){return Boolean(String(st.name||"").trim())}
+  function statusCount(s){return (s==="P"||s==="A"||s==="L")?1:0}
+  function update(){
+    if(!state)return;
+    let totals={P:0,A:0,L:0,E:0};
+    const dayTotals=dates.map(()=>({P:0,A:0,L:0,E:0}));
+    state.students.filter(isRealStudent).forEach(st=>{
+      dates.forEach((day,i)=>{const v=st.marks[day]||"";if(totals[v]!==undefined){totals[v]++;dayTotals[i][v]++}});
+    });
+    $("ct-onroll").textContent=state.students.filter(isRealStudent).length;
+    $("ct-present").textContent=totals.P;$("ct-absent").textContent=totals.A;$("ct-late").textContent=totals.L;$("ct-excused").textContent=totals.E;
+    $("ct-foot").innerHTML=`<tr><th colspan="4">DAILY TOTALS</th>${dates.map((d,i)=>`<td class="ct-count" title="${d}">P:${dayTotals[i].P}<br>A:${dayTotals[i].A}<br>L:${dayTotals[i].L}<br>E:${dayTotals[i].E}</td>`).join("")}<th colspan="3">TERM TOTALS</th></tr>`;
+  }
+  function render(){
+    if(!state)return;
+    dates=state.dates;
+    $("ct-meta").innerHTML=`<span><strong>Teacher:</strong> ${esc(state.teacher||"Not entered")}</span><span><strong>Class:</strong> ${esc(state.className)}</span><span><strong>Arm:</strong> ${esc(state.arm)}</span><span><strong>Term:</strong> ${esc(state.termName)}</span><span><strong>Session:</strong> ${esc(state.session)}</span>`;
+    $("ct-signature-name").textContent=state.teacher||"________________";
+    const weeks=[];
+    for(let i=0;i<dates.length;i+=5)weeks.push(dates.slice(i,i+5));
+    $("ct-head").innerHTML=`<tr><th rowspan="2">No.</th><th rowspan="2" class="ct-name">Name of Student</th><th rowspan="2">Adm. No.</th><th rowspan="2">Sex</th>${weeks.map((w,i)=>`<th colspan="${w.length}">WEEK ${i+1}</th>`).join("")}<th colspan="3">TERM TOTAL</th></tr><tr>${dates.map(d=>`<th class="ct-day">${new Date(d+"T12:00:00").toLocaleDateString("en-GB",{weekday:"short",day:"2-digit",month:"short"})}</th>`).join("")}<th>P</th><th>A</th><th>L</th></tr>`;
+    $("ct-body").innerHTML=state.students.map((st,si)=>{
+      let counts={P:0,A:0,L:0};
+      dates.forEach(d=>{const v=st.marks[d]||"";if(counts[v]!==undefined)counts[v]++});
+      return `<tr><td>${si+1}</td><td class="ct-name"><input class="ct-student-input" data-student="${si}" data-field="name" aria-label="Student ${si+1} name" value="${esc(st.name)}" placeholder="Student full name"></td><td><input class="ct-student-input ct-adm-input" data-student="${si}" data-field="adm" aria-label="Student ${si+1} admission number" value="${esc(st.adm)}" placeholder="Admission no."></td><td><select class="ct-student-input" data-student="${si}" data-field="sex" aria-label="Student ${si+1} sex"><option value=""${st.sex===""?" selected":""}>—</option><option value="M"${st.sex==="M"?" selected":""}>M</option><option value="F"${st.sex==="F"?" selected":""}>F</option></select></td>${dates.map(d=>{const v=st.marks[d]||"";return `<td><button type="button" class="ct-mark" data-student="${si}" data-date="${d}" data-status="${v}" aria-label="${esc(st.name||"Student "+(si+1))} ${d}: ${v||"not marked"}">${v||"—"}</button></td>`}).join("")}<td class="ct-count">${counts.P}</td><td class="ct-count">${counts.A}</td><td class="ct-count">${counts.L}</td></tr>`;
+    }).join("")||`<tr><td colspan="${dates.length+6}" style="padding:20px">No student roster is available for this class yet. Add the class roster through the backend or provide the student list.</td></tr>`;
+    $("ct-body").querySelectorAll(".ct-student-input").forEach(input=>input.addEventListener("change",()=>{
+      const student=state.students[Number(input.dataset.student)];
+      student[input.dataset.field]=input.value.trim();
+      update();save(false);
+    }));
+    $("ct-body").querySelectorAll(".ct-mark").forEach(btn=>btn.addEventListener("click",()=>{
+      const st=state.students[Number(btn.dataset.student)],day=btn.dataset.date;
+      const cycle=["","P","A","L","E"],current=st.marks[day]||"",next=cycle[(cycle.indexOf(current)+1)%cycle.length];
+      st.marks[day]=next;btn.dataset.status=next;btn.textContent=next||"—";btn.setAttribute("aria-label",`${st.name} ${day}: ${next||"not marked"}`);
+      btn.style.background=next==="P"?"#dcfce7":next==="A"?"#fee2e2":next==="L"?"#ffedd5":next==="E"?"#dbeafe":"transparent";
+      btn.style.color=next==="P"?"#166534":next==="A"?"#991b1b":next==="L"?"#9a3412":next==="E"?"#1e40af":"inherit";
+      update();save(false);
+    }));
+    $("ct-comments").value=state.comments||"";
+    $("ct-register-area").hidden=false;
+    update();
+  }
+  function save(show=true){
+    if(!state)return;
+    state.teacher=$("ct-teacher").value.trim();state.comments=$("ct-comments").value;
+    const all=read(KEY,[]),idx=all.findIndex(x=>x.id===state.id);
+    state.updatedAt=new Date().toISOString();
+    if(idx>=0)all[idx]=state;else all.push(state);
+    write(KEY,all);
+    if(show){$("ct-status").textContent="Register saved on this browser. Previous marks are preserved."; $("ct-status").className="ct-note";}
+    renderHistory();
+  }
+  function renderHistory(){
+    const all=read(KEY,[]),key=classKey();
+    const matches=all.filter(x=>x.classKey===key).sort((a,b)=>(b.updatedAt||"").localeCompare(a.updatedAt||""));
+    $("ct-history-list").innerHTML=matches.map(x=>`<button type="button" data-id="${esc(x.id)}">${esc(x.termName)} · ${esc(x.session)} · ${esc(x.startDate)} (${x.dates.length/5} weeks)</button>`).join("")||'<span class="ct-note">No saved register for this class and term yet.</span>';
+    $("ct-history-list").querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{const found=read(KEY,[]).find(x=>x.id===b.dataset.id);if(found){state=found;dates=state.dates;$("ct-teacher").value=state.teacher||"";$("ct-class").value=state.classCode;$("ct-arm").value=state.arm;$("ct-term").value=state.term;$("ct-session").value=state.session;$("ct-start").value=state.startDate;$("ct-weeks").value=state.dates.length/5;render();$("ct-status").textContent="Loaded saved register. You can correct previous marks.";}}));
+  }
+  $("ct-load").addEventListener("click",()=>{
+    const start=$("ct-start").value||new Date().toISOString().slice(0,10),weeks=Math.max(1,Math.min(20,Number($("ct-weeks").value)||13));
+    const key=classKey(),all=read(KEY,[]);
+    const existing=all.find(x=>x.classKey===key&&x.startDate===start);
+    if(existing){state=existing;}else{
+      const [classCode,arm,term,session]=key.split("|");
+      const students=[];
+      state={id:"ct-"+Date.now()+"-"+Math.random().toString(36).slice(2,7),classKey:key,classCode, className:$("ct-class").selectedOptions[0].textContent,arm,term,termName:$("ct-term").selectedOptions[0].textContent,session,teacher:$("ct-teacher").value.trim(),startDate:start,dates:buildDates(start,weeks),students,comments:"",submitted:false};
+    }
+    $("ct-teacher").value=state.teacher||$("ct-teacher").value;
+    dates=state.dates;render();
+    $("ct-status").textContent=state.students.length?`Loaded ${state.students.filter(isRealStudent).length} saved students. You can edit names and admission numbers or add more rows.`:"Register loaded with no sample students. Enter the actual class list, use Add Student, or create five blank rows.";
+  });
+  $("ct-add-student").addEventListener("click",()=>{
+    if(!state){$("ct-status").textContent="Load the register first.";return}
+    const name=$("ct-new-name").value.trim(),adm=$("ct-new-adm").value.trim();
+    if(!name){$("ct-status").textContent="Enter the student's name before adding the student.";return}
+    state.students.push({...blankStudent(),name,adm});
+    $("ct-new-name").value="";$("ct-new-adm").value="";render();save(false);
+    $("ct-status").textContent="Student added to this class register.";
+  });
+  $("ct-add-blank").addEventListener("click",()=>{
+    if(!state){$("ct-status").textContent="Load the register first.";return}
+    for(let i=0;i<5;i++)state.students.push(blankStudent());
+    render();save(false);$("ct-status").textContent="Five blank rows added. Fill in each student's name and admission number.";
+  });
+  $("ct-save").addEventListener("click",()=>save(true));
+  $("ct-comments").addEventListener("input",()=>{if(state){state.comments=$("ct-comments").value;save(false)}});
+  $("ct-submit").addEventListener("click",async()=>{
+    if(!state){$("ct-status").textContent="Load the register first.";return}
+    if(!state.teacher.trim()){$("ct-status").textContent="Enter the class teacher's name before submitting.";return}
+    save(false);
+    const activeStudents=state.students.filter(isRealStudent);
+    if(!activeStudents.length){$("ct-status").textContent="Add at least one student's name before submitting attendance.";return}
+        const records=activeStudents.map(st=>({studentId:st.id,name:st.name,admissionNumber:st.adm,sex:st.sex,marks:st.marks,status:"",remark:""}));
+    const payload={type:"class-term-register",class:state.classCode,arm:state.arm,term:state.term,session:state.session,teacherName:state.teacher,officer:state.teacher,startDate:state.startDate,dates:state.dates,comments:state.comments,records,summary:{onRoll:activeStudents.length,present:activeStudents.reduce((n,s)=>n+Object.values(s.marks).filter(v=>v==="P").length,0),absent:activeStudents.reduce((n,s)=>n+Object.values(s.marks).filter(v=>v==="A").length,0),late:activeStudents.reduce((n,s)=>n+Object.values(s.marks).filter(v=>v==="L").length,0),excused:activeStudents.reduce((n,s)=>n+Object.values(s.marks).filter(v=>v==="E").length,0)}};
+    try{
+      if(!(window.SAMS&&window.SAMS.submitClassAttendance))throw new Error("Attendance service is not loaded. Refresh the page and try again.");await window.SAMS.submitClassAttendance(payload);
+      state.submitted=true;save(false);$("ct-submitted-date").textContent=new Date().toLocaleDateString("en-GB");$("ct-status").textContent="Attendance submitted. Admin can now see which students are present, absent, late or excused in this class."; $("ct-status").className="ct-note";
+    }catch(e){$("ct-status").textContent="Submission failed: "+(e.message||e);$("ct-status").className="ct-note";}
+  });
+  $("ct-print").addEventListener("click",()=>window.print());
+  $("ct-start").value=new Date().toISOString().slice(0,10);
+  $("ct-load").click();
+  renderHistory();
+  window.addEventListener("storage",e=>{if(e.key===KEY)renderHistory()});
+})();
+  </script>
+<script src="../../js/theme.js">
+</script>
+<script>(function(){var s='college';try{s=localStorage.getItem('sams.activeSection')||'college'}catch(e){}var d=s+'-dashboard.html';document.querySelectorAll('.sidenav a').forEach(function(a){if(/dashboard\.html$/.test(a.getAttribute('href')||''))a.setAttribute('href',d)});})();</script><script>(function(){var section='college';try{section=localStorage.getItem('sams.activeSection')||'college'}catch(e){}var classes={preschool:['Grade','Prep 1','Prep 2','Nursery 1','Nursery 2'],'lower-primary':['Primary 1','Primary 2'],'upper-primary':['Primary 3','Primary 4','Primary 5','Primary 6'],college:['JS1','JS2','JS3','SS1','SS2','SS3']}[section]||['JS1','JS2','JS3','SS1','SS2','SS3'];var select=document.getElementById('ct-class');if(select){var all=section!=='college'&&select.id==='filterClass';select.innerHTML=(all?'<option value="">All classes</option>':'')+classes.map(function(c){return '<option value="'+c+'">'+c+'</option>'}).join('')}})();</script><script src="../../js/section-sidebar.js"></script></body>
+</html>

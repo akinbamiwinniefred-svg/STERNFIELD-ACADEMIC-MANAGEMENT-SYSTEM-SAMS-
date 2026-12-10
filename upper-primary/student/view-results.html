@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>
+   Student · View Results
+  </title>
+<link href="../../assets/icons/favicon.ico" rel="icon" sizes="any"/>
+<link href="../../assets/icons/favicon-32.png" rel="icon" sizes="32x32" type="image/png"/>
+<link href="../../assets/icons/favicon-16.png" rel="icon" sizes="16x16" type="image/png"/>
+<link href="../../assets/icons/apple-touch-icon.png" rel="apple-touch-icon"/>
+<link href="../../css/style.css" rel="stylesheet">
+<link href="../../css/dashboard.css" rel="stylesheet">
+<link href="../../css/report-preview.css" rel="stylesheet">
+<link href="../../css/enhance.css" rel="stylesheet">
+<script src="../../js/enhance.js"></script>
+<style>
+   .result-actions { margin-top:12px; display:flex; flex-direction:column; gap:8px; max-width:220px; }
+    .result-actions .btn { text-align:center; padding:10px 12px; font-size:13px; }
+    @media print {
+      .sidebar, .topbar, .toolbar, #result-msg, button.mobile, .result-actions { display:none !important; }
+      .dash { display:block; }
+      .content { padding:0; }
+      .result-card { break-inside:avoid; border:1px solid #ccc; margin:12px 0; padding:12px; }
+    }
+  </style>
+<script>
+   (function(){try{var t=localStorage.getItem("sams.theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t);else if(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)document.documentElement.setAttribute("data-theme","dark");}catch(e){}})();
+  </script>
+<script src="../../js/sams-api-config.js"></script>
+<script src="../../js/sams-auth.js"></script>
+</link></link></link></link></head>
+<body data-sams-role="student" data-sams-section="upper-primary" data-student-section="upper-primary">
+<div class="dash">
+<aside class="sidebar">
+<a class="brand" href="../../index.html">
+<img alt="Sternfield logo" src="../../assets/images/logo.jpeg"/>
+<span>
+      STERNFIELD
+      <small>
+       College · SAMS
+      </small>
+</span>
+</a>
+<nav class="sidenav"></nav>
+
+<div class="sidebar-footer" id="roleSidebarFooter"></div></aside>
+<main class="dashmain">
+<header class="topbar">
+<button class="mobile" type="button">
+      ☰
+     </button>
+<b>
+      Student Workspace
+     </b>
+<span class="pill">
+      Sternfield College
+     </span>
+</header>
+<div class="content">
+<h1>
+      View Results
+     </h1>
+<p>
+      In this preview, enter the admission number used by the teacher when preparing the result. Only results approved and published by Admin appear. Live school use must identify the signed-in student securely through the backend.
+     </p>
+<section class="panel">
+<h3>
+       Find my results
+      </h3>
+<div class="toolbar" style="display:flex;flex-wrap:wrap;gap:10px;align-items:center">
+<input autocomplete="off" id="admissionInput" placeholder="Admission number (e.g. SC/2026/001)" style="min-width:220px;flex:1" type="text"/>
+<button class="btn" id="check-result" type="button">
+        Check Result
+       </button>
+</div>
+<p class="status-note" id="result-msg" role="status">
+       Enter your admission number. All published examination and test results for that number will appear below.
+      </p>
+<div class="results-list" id="resultsList">
+<div class="empty">
+        Your published results will appear here after you search by admission number.
+       </div>
+</div>
+</section>
+</div>
+</main>
+</div>
+<script src="../../js/dashboard.js">
+</script>
+<script src="../../js/sams-services.js">
+</script>
+<script src="../../js/report-render.js">
+</script>
+<script>
+(function () {
+  "use strict";
+  var input = document.getElementById("admissionInput");
+  var msg = document.getElementById("result-msg");
+  var list = document.getElementById("resultsList");
+  var btn = document.getElementById("check-result");
+  if (window.SAMS_AUTH && SAMS_AUTH.user && SAMS_AUTH.user.admissionNumber) {
+    input.value = SAMS_AUTH.user.admissionNumber;   // signed-in students can only see their own results
+    input.readOnly = true;
+  }
+  var currentItems = [];
+
+  function emptyBox(text) {
+    return '<div class="empty">' + text + '</div>';
+  }
+
+  function printReportCard(item) {
+    if (!item || !window.SAMSReport) return;
+    var win = window.open("", "_blank");
+    if (!win) {
+      msg.textContent = "Popup blocked. Allow popups to download/print the report card.";
+      msg.className = "status-note error";
+      return;
+    }
+    var body = window.SAMSReport.render(item, { logoUrl: "../../assets/images/logo.jpeg" });
+    var htmlDoc = "<!doctype html><html><head><title>Report Card</title>" +
+      "<link rel='stylesheet' href='../../css/report-preview.css'>" +
+      "<style>body{margin:0;padding:16px;background:#f3efe9}</style>" +
+      "</head><body>" + body + "</body></html>";
+    win.document.open();
+    win.document.write(htmlDoc);
+    win.document.close();
+    setTimeout(function () {
+      try { win.focus(); win.print(); } catch (e) {}
+    }, 400);
+  }
+
+  function renderResults(items) {
+    currentItems = items;
+    if (!items.length) {
+      list.innerHTML = emptyBox("No published results found for this admission number.");
+      return;
+    }
+    list.innerHTML = items.map(function (item, idx) {
+      var report = window.SAMSReport
+        ? window.SAMSReport.render(item, { logoUrl: "../../assets/images/logo.jpeg" })
+        : "<p>Could not render report.</p>";
+      return '<div class="result-card" style="margin-top:18px">' +
+        '<div class="result-preview-wrap">' + report + '</div>' +
+        '<div class="result-actions no-print">' +
+        '<button class="btn" data-print-index="' + idx + '" type="button">Download / Print report card</button>' +
+        '</div></div>';
+    }).join("");
+    list.querySelectorAll("[data-print-index]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        printReportCard(currentItems[Number(b.getAttribute("data-print-index"))]);
+      });
+    });
+  }
+
+  async function lookup() {
+    var admission = (input.value || "").trim();
+    if (!admission) {
+      msg.textContent = "Please enter your admission number.";
+      msg.className = "status-note error";
+      list.innerHTML = emptyBox("Your published results will appear here after you search by admission number.");
+      return;
+    }
+    msg.textContent = "Looking up published results…";
+    msg.className = "status-note";
+    btn.disabled = true;
+    try {
+      var items = [];
+      var localPreview = false;
+      if (window.SAMS && window.SAMS.lookupStudentResults) {
+        var data = await window.SAMS.lookupStudentResults(admission);
+        localPreview = data && data.source === "local";
+        items = (data && (data.items || data.results)) || data || [];
+      } else {
+        msg.textContent = "Results service is unavailable. Please refresh the page.";
+        msg.className = "status-note error";
+        list.innerHTML = emptyBox("No results are available right now.");
+        return;
+      }
+      if (!Array.isArray(items)) items = [];
+      renderResults(items);
+      msg.textContent = items.length
+        ? "Found " + items.length + " published result" + (items.length === 1 ? "" : "s") + " for " + admission + "." + (localPreview ? " This is same-browser preview data." : "")
+        : "No published results found for admission number " + admission + ".";
+      msg.className = items.length ? "status-note success" : "status-note";
+    } catch (e) {
+      msg.textContent = e.message || "Could not load results. Please try again.";
+      msg.className = "status-note error";
+      list.innerHTML = emptyBox("Unable to load results right now.");
+    } finally {
+      btn.disabled = false;
+    }
+  }
+
+  btn.addEventListener("click", lookup);
+  input.addEventListener("keydown", function (e) { if (e.key === "Enter") lookup(); });
+})();
+  </script>
+<script src="../../js/theme.js"></script>
+<script>(function(){var s='college';try{s=localStorage.getItem('sams.activeSection')||'college'}catch(e){}var d=s+'-dashboard.html';document.querySelectorAll('.sidenav a').forEach(function(a){if(/dashboard\.html$/.test(a.getAttribute('href')||''))a.setAttribute('href',d)});})();</script><script src="../../js/section-sidebar.js"></script></body>
+</html>

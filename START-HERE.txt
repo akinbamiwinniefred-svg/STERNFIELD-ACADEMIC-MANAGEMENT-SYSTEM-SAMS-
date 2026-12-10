@@ -1,0 +1,45 @@
+STERNFIELD ACADEMIC MANAGEMENT SYSTEM (SAMS)
+Complete project package - frontend + fresh Flask server
+
+START ON WINDOWS (VS CODE)
+1. Extract this ZIP.
+2. Open the extracted "STERNFIELD ACADEMIC MANAGEMENT SYSTEM (SAMS)" folder in VS Code.
+3. Open Terminal > New Terminal.
+4. Run these commands one by one:
+
+   py -m venv .venv
+   .venv\Scripts\activate
+   pip install -r requirements.txt
+   py backend/run.py
+
+5. Open this address in your browser:
+   http://127.0.0.1:5000
+
+Backend check:
+   http://127.0.0.1:5000/api/health
+
+IMPORTANT STORAGE NOTE
+This requested version has a fresh, database-free Flask server. It does not use
+PostgreSQL or SQLite. The existing frontend demonstration continues to use
+localStorage/sessionStorage. Browser storage belongs to that browser/device and
+does not automatically synchronize accounts, results, attendance, or messages
+between different devices or different users. The Flask server serves the
+website and reports its health; it is not a shared database or secure account API.
+
+RAILWAY
+The project includes railway.json, Procfile, app.py and requirements.txt.
+Railway can start the site with the included Gunicorn command.
+
+
+LATEST COLLEGE / PRIMARY WORKFLOW UPDATE
+- Class Teachers now have Exam Result Drafts and Test Result Drafts on the
+  Generate Results page. Submitted results remain listed with their current
+  status: Waiting for Admin, Approved, Rejected, or Published.
+- When Admin approves or rejects a result, the teacher draft list displays
+  an update notification. A rejection reason is displayed when Admin enters one.
+- The same result-history panel is included for College, Upper Primary and
+  Lower Primary teachers.
+- School Broadcast remains admin-managed. Teachers and students can view the
+  section's messages; only Admin has publish/delete controls. Messages have
+  no automatic expiry and remain until Admin deletes them.
+- The existing class attendance date cards and student search have been kept.

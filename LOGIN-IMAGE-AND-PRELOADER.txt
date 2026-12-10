@@ -1,0 +1,13 @@
+SAMS LOGIN IMAGE AND PRELOADER
+
+LOGIN IMAGE
+The login-page photograph is:
+assets/images/auth-side.jpg
+
+To change it, replace auth-side.jpg with your preferred photograph and keep the same filename.
+Use JPG or JPEG format. Do not rename the file unless you also update css/style.css.
+
+PRELOADER
+The branded glitch intro runs for approximately five seconds on the first page load in each browser tab.
+The logo has repeated RGB-split glitch slices, shake, scanlines and animated background tearing.
+The existing reduced-motion accessibility setting is respected.

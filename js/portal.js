@@ -1,0 +1,1 @@
+/* Role selection uses standard links to each role's login page. */

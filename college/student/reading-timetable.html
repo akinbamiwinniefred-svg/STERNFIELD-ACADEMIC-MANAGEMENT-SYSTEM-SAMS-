@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>
+   Student · Reading Timetable
+  </title>
+<link href="../../assets/icons/favicon.ico" rel="icon" sizes="any"/>
+<link href="../../assets/icons/favicon-32.png" rel="icon" sizes="32x32" type="image/png"/>
+<link href="../../assets/icons/favicon-16.png" rel="icon" sizes="16x16" type="image/png"/>
+<link href="../../assets/icons/apple-touch-icon.png" rel="apple-touch-icon"/>
+<link href="../../css/style.css" rel="stylesheet">
+<link href="../../css/dashboard.css" rel="stylesheet">
+<link href="../../css/enhance.css" rel="stylesheet">
+<script src="../../js/enhance.js"></script>
+<style>
+   .subject-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+    .subject-chip {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 8px 12px; background: #fff4f6; border: 1px solid #efc5cd;
+      border-radius: 999px; font-size: 13px; font-weight: 600;
+    }
+    .subject-chip button {
+      border: 0; background: transparent; color: #9e1026;
+      cursor: pointer; font-size: 16px; line-height: 1; padding: 0 2px;
+    }
+    .tt-grid {
+      display: grid; grid-template-columns: 90px repeat(6, 1fr); gap: 0;
+      border: 1px solid #e8dfe2; border-radius: 12px; overflow: hidden;
+      background: #fff; font-size: 13px;
+    }
+    .tt-cell {
+      padding: 10px 8px; border-right: 1px solid #eee3e6;
+      border-bottom: 1px solid #eee3e6; min-height: 52px;
+    }
+    .tt-cell:nth-child(7n) { border-right: 0; }
+    .tt-head { background: #f7eef1; font-weight: 800; color: #512b35; text-align: center; }
+    .tt-time { background: #faf6f7; font-weight: 700; color: #675b60; font-size: 12px; }
+    .tt-slot {
+      background: #fff0f2; border-radius: 6px; padding: 6px 8px;
+      color: #7f1d35; font-weight: 600; text-align: center;
+    }
+    .tt-empty { color: #bbb; text-align: center; }
+    .add-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: end; margin: 14px 0; }
+    .add-row .field { display: flex; flex-direction: column; gap: 5px; min-width: 160px; }
+    .add-row label { font-size: 12px; font-weight: 700; color: #675b60; }
+    .add-row input, .add-row select {
+      min-height: 40px; padding: 9px 11px; border: 1px solid #ddd;
+      border-radius: 8px; font: inherit;
+    }
+    .reminder-box {
+      border: 1px solid #e8dfe2; border-radius: 10px; padding: 14px 16px;
+      background: #fffafb; margin-top: 14px;
+    }
+    .reminder-box label { font-size: 14px; font-weight: 600; color: #3a2430; }
+    .reminder-row {
+      display: flex; flex-wrap: wrap; gap: 12px 18px; align-items: center; margin-top: 10px;
+    }
+    .reminder-row select {
+      min-height: 38px; padding: 8px 10px; border: 1px solid #ddd;
+      border-radius: 8px; font: inherit;
+    }
+    .next-slot {
+      margin-top: 12px; padding: 12px 14px; border-radius: 8px;
+      background: #fff0f2; border: 1px solid #efc5cd; color: #5a2a34;
+      font-size: 14px;
+    }
+    .next-slot strong { color: #7f1d35; }
+    @media (max-width: 800px) {
+      .tt-grid {
+        grid-template-columns: 70px repeat(6, minmax(80px, 1fr));
+        overflow: auto;
+      }
+    }
+  </style>
+<script>
+   (function(){try{var t=localStorage.getItem("sams.theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t);else if(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)document.documentElement.setAttribute("data-theme","dark");}catch(e){}})();
+  </script>
+<script src="../../js/sams-api-config.js"></script>
+<script src="../../js/sams-auth.js"></script>
+</link></link></link></head>
+<body data-sams-role="student" data-sams-section="college" data-student-section="college">
+<div class="dash">
+<aside class="sidebar">
+<a class="brand" href="../../index.html">
+<img alt="Sternfield logo" src="../../assets/images/logo.jpeg"/>
+<span>
+      STERNFIELD
+      <small>
+       College · SAMS
+      </small>
+</span>
+</a>
+<nav class="sidenav"></nav>
+
+<div class="sidebar-footer" id="roleSidebarFooter"></div></aside>
+<main class="dashmain">
+<header class="topbar">
+<button class="mobile" type="button">
+      ☰
+     </button>
+<b>
+      Student Workspace
+     </b>
+<span class="pill">
+      Sternfield College
+     </span>
+</header>
+<div class="content">
+<div class="eyebrow">
+      Student tools
+     </div>
+<h1>
+      Reading Timetable
+     </h1>
+<p>
+      Add the subjects you are offering. SAMS will build a weekly reading plan. You can also turn on reminders for today’s slots.
+     </p>
+<section class="panel">
+<h3>
+       My subjects
+      </h3>
+<p class="status-note">
+       Pick from the list or type your own. Remove any subject with ×.
+      </p>
+<div class="add-row">
+<div class="field">
+<label for="subjectSelect">
+         Common subjects
+        </label>
+<select id="subjectSelect">
+<option value="">
+          Choose a subject…
+         </option>
+<option>
+          English Language
+         </option>
+<option>
+          Mathematics
+         </option>
+<option>
+          Further Mathematics
+         </option>
+<option>
+          Biology
+         </option>
+<option>
+          Chemistry
+         </option>
+<option>
+          Physics
+         </option>
+<option>
+          Agricultural Science
+         </option>
+<option>
+          Economics
+         </option>
+<option>
+          Government
+         </option>
+<option>
+          Literature in English
+         </option>
+<option>
+          Christian Religious Studies
+         </option>
+<option>
+          Islamic Religious Studies
+         </option>
+<option>
+          Geography
+         </option>
+<option>
+          History
+         </option>
+<option>
+          Commerce
+         </option>
+<option>
+          Accounting
+         </option>
+<option>
+          Computer Science / ICT
+         </option>
+<option>
+          Yoruba
+         </option>
+<option>
+          Igbo
+         </option>
+<option>
+          Hausa
+         </option>
+<option>
+          French
+         </option>
+<option>
+          Technical Drawing
+         </option>
+<option>
+          Food &amp; Nutrition
+         </option>
+<option>
+          Visual Arts
+         </option>
+</select>
+</div>
+<div class="field">
+<label for="customSubject">
+         Or type your own
+        </label>
+<input id="customSubject" maxlength="60" placeholder="e.g. Civic Education" type="text"/>
+</div>
+<button class="btn" id="addSubjectBtn" type="button">
+        Add subject
+       </button>
+</div>
+<div class="subject-chips" id="subjectChips">
+</div>
+<div class="event-actions" style="margin-top:12px">
+<button class="btn" id="generateBtn" type="button">
+        Generate reading timetable
+       </button>
+<button class="btn btn-secondary" id="clearSubjectsBtn" type="button">
+        Clear subjects
+       </button>
+</div>
+<p class="status-note" id="subjectMsg" role="status">
+</p>
+</section>
+<section class="panel" hidden="" id="timetablePanel">
+<h3>
+       Your weekly reading plan
+      </h3>
+<p class="status-note">
+       You can regenerate after changing subjects.
+      </p>
+<div id="timetableWrap">
+</div>
+<div class="reminder-box">
+<label>
+<input id="reminderToggle" type="checkbox"/>
+        Enable reading reminders for today
+       </label>
+<div class="reminder-row">
+<span style="font-size:13px;color:#675b60">
+         Remind me
+        </span>
+<select id="reminderMinutes">
+<option value="5">
+          5 minutes before
+         </option>
+<option selected="" value="10">
+          10 minutes before
+         </option>
+<option value="15">
+          15 minutes before
+         </option>
+<option value="0">
+          At the start time
+         </option>
+</select>
+<button class="btn btn-secondary" id="testReminderBtn" type="button">
+         Test reminder
+        </button>
+</div>
+<p class="status-note" id="reminderMsg" style="margin-top:10px;margin-bottom:0">
+</p>
+<div class="next-slot" hidden="" id="nextSlotBox">
+</div>
+</div>
+<div class="event-actions" style="margin-top:14px">
+<button class="btn btn-secondary" id="printBtn" type="button">
+        Print / Save as PDF
+       </button>
+<button class="btn btn-secondary" id="saveBtn" type="button">
+        Save this plan
+       </button>
+</div>
+<p class="status-note" id="saveMsg" role="status">
+</p>
+</section>
+</div>
+</main>
+</div>
+<script src="../../js/dashboard.js">
+</script>
+<script src="../../js/sams-services.js">
+</script>
+<script>
+   (function () {
+    var STORAGE_KEY = "sams.student.reading.v1";
+    var dayNames = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+    // JS getDay(): Sun=0 ... Sat=6. Our plan uses Mon–Sat.
+    var dayIndex = { Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
+    var slots = [
+      { id: "morning", label: "Morning\n7:00–9:00", hour: 7, minute: 0 },
+      { id: "midday", label: "Midday\n12:00–14:00", hour: 12, minute: 0 },
+      { id: "afternoon", label: "Afternoon\n16:00–18:00", hour: 16, minute: 0 },
+      { id: "evening", label: "Evening\n19:00–21:00", hour: 19, minute: 0 }
+    ];
+
+    var selectEl = document.getElementById("subjectSelect");
+    var customEl = document.getElementById("customSubject");
+    var chipsEl = document.getElementById("subjectChips");
+    var msgEl = document.getElementById("subjectMsg");
+    var panel = document.getElementById("timetablePanel");
+    var wrap = document.getElementById("timetableWrap");
+    var saveMsg = document.getElementById("saveMsg");
+    var reminderToggle = document.getElementById("reminderToggle");
+    var reminderMinutes = document.getElementById("reminderMinutes");
+    var reminderMsg = document.getElementById("reminderMsg");
+    var nextSlotBox = document.getElementById("nextSlotBox");
+
+    var subjects = [];
+    var plan = null;
+    var reminderEnabled = false;
+    var leadMinutes = 10;
+    var timers = [];
+
+    function load() {
+      try {
+        var data = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+        subjects = Array.isArray(data.subjects) ? data.subjects : [];
+        plan = data.plan || null;
+        reminderEnabled = !!data.reminderEnabled;
+        leadMinutes = typeof data.leadMinutes === "number" ? data.leadMinutes : 10;
+      } catch (e) {
+        subjects = [];
+        plan = null;
+      }
+      reminderToggle.checked = reminderEnabled;
+      reminderMinutes.value = String(leadMinutes);
+      renderChips();
+      if (plan && subjects.length) {
+        renderTimetable(plan);
+        panel.hidden = false;
+        setupReminders();
+      }
+    }
+
+    function persist(showSaved) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({
+        subjects: subjects,
+        plan: plan,
+        reminderEnabled: reminderEnabled,
+        leadMinutes: leadMinutes,
+        updatedAt: new Date().toISOString()
+      }));
+      if (showSaved) {
+        saveMsg.textContent = "Reading plan saved on this device.";
+        saveMsg.className = "status-note success";
+      }
+    }
+
+    function esc(s) {
+      return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+        return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+      });
+    }
+
+    function renderChips() {
+      if (!subjects.length) {
+        chipsEl.innerHTML = '<span class="status-note">No subjects added yet.</span>';
+        return;
+      }
+      chipsEl.innerHTML = subjects.map(function (s, i) {
+        return '<span class="subject-chip">' + esc(s) +
+          ' <button type="button" data-i="' + i + '" aria-label="Remove">×</button></span>';
+      }).join("");
+      chipsEl.querySelectorAll("button").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          subjects.splice(Number(btn.getAttribute("data-i")), 1);
+          plan = null;
+          panel.hidden = true;
+          clearTimers();
+          persist();
+          renderChips();
+          msgEl.textContent = "Subject removed. Generate the timetable again when ready.";
+          msgEl.className = "status-note";
+        });
+      });
+    }
+
+    function addSubject(name) {
+      name = String(name || "").trim();
+      if (!name) {
+        msgEl.textContent = "Enter or select a subject first.";
+        msgEl.className = "status-note error";
+        return;
+      }
+      var exists = subjects.some(function (s) { return s.toLowerCase() === name.toLowerCase(); });
+      if (exists) {
+        msgEl.textContent = "That subject is already in your list.";
+        msgEl.className = "status-note error";
+        return;
+      }
+      subjects.push(name);
+      plan = null;
+      panel.hidden = true;
+      clearTimers();
+      persist();
+      renderChips();
+      selectEl.value = "";
+      customEl.value = "";
+      msgEl.textContent = name + " added.";
+      msgEl.className = "status-note success";
+    }
+
+    function generatePlan() {
+      if (subjects.length < 1) {
+        msgEl.textContent = "Add at least one subject before generating a timetable.";
+        msgEl.className = "status-note error";
+        return;
+      }
+      var grid = {};
+      dayNames.forEach(function (d) {
+        grid[d] = {};
+        slots.forEach(function (s) { grid[d][s.id] = null; });
+      });
+
+      var cells = [];
+      dayNames.forEach(function (d) {
+        slots.forEach(function (s) { cells.push({ day: d, slot: s.id }); });
+      });
+
+      var idx = 0;
+      var list = subjects.slice();
+      var targetSlots = Math.max(list.length * 2, Math.min(cells.length, list.length * 3));
+      var n, cell;
+      for (n = 0; n < targetSlots; n++) {
+        cell = cells[n % cells.length];
+        if (!grid[cell.day][cell.slot]) {
+          grid[cell.day][cell.slot] = list[idx % list.length];
+          idx++;
+        }
+      }
+      cells.forEach(function (c) {
+        if (!grid[c.day][c.slot]) {
+          grid[c.day][c.slot] = list[idx % list.length];
+          idx++;
+        }
+      });
+
+      plan = grid;
+      persist();
+      renderTimetable(plan);
+      panel.hidden = false;
+      msgEl.textContent = "Reading timetable generated for " + subjects.length + " subject(s).";
+      msgEl.className = "status-note success";
+      saveMsg.textContent = "";
+      setupReminders();
+    }
+
+    function renderTimetable(grid) {
+      var html = '<div class="tt-grid">';
+      html += '<div class="tt-cell tt-head">Time</div>';
+      dayNames.forEach(function (d) {
+        html += '<div class="tt-cell tt-head">' + d + "</div>";
+      });
+      slots.forEach(function (slot) {
+        html += '<div class="tt-cell tt-time">' + slot.label.replace("\n", "<br>") + "</div>";
+        dayNames.forEach(function (d) {
+          var subj = grid[d] && grid[d][slot.id];
+          if (subj) {
+            html += '<div class="tt-cell"><div class="tt-slot">' + esc(subj) + "</div></div>";
+          } else {
+            html += '<div class="tt-cell tt-empty">—</div>';
+          }
+        });
+      });
+      html += "</div>";
+      wrap.innerHTML = html;
+    }
+
+    /* ---------- Reminders ---------- */
+
+    function clearTimers() {
+      timers.forEach(function (id) { clearTimeout(id); });
+      timers = [];
+    }
+
+    function todayDayName() {
+      var d = new Date().getDay(); // 0 Sun .. 6 Sat
+      if (d === 0) return null; // Sunday – no slots in plan
+      var map = { 1: "Mon", 2: "Tue", 3: "Wed", 4: "Thu", 5: "Fri", 6: "Sat" };
+      return map[d] || null;
+    }
+
+    function getTodaysSlots() {
+      if (!plan) return [];
+      var day = todayDayName();
+      if (!day || !plan[day]) return [];
+      var now = new Date();
+      var list = [];
+      slots.forEach(function (slot) {
+        var subject = plan[day][slot.id];
+        if (!subject) return;
+        var when = new Date(now.getFullYear(), now.getMonth(), now.getDate(), slot.hour, slot.minute, 0, 0);
+        list.push({
+          subject: subject,
+          slotId: slot.id,
+          label: slot.label.split("\n")[0],
+          timeLabel: pad(slot.hour) + ":" + pad(slot.minute),
+          when: when
+        });
+      });
+      list.sort(function (a, b) { return a.when - b.when; });
+      return list;
+    }
+
+    function pad(n) {
+      return (n < 10 ? "0" : "") + n;
+    }
+
+    function updateNextSlotUI() {
+      var list = getTodaysSlots();
+      var now = Date.now();
+      var next = null;
+      for (var i = 0; i < list.length; i++) {
+        if (list[i].when.getTime() > now - 60 * 1000) {
+          next = list[i];
+          break;
+        }
+      }
+      if (!next) {
+        nextSlotBox.hidden = true;
+        return;
+      }
+      nextSlotBox.hidden = false;
+      nextSlotBox.innerHTML =
+        "<strong>Next reading today:</strong> " + esc(next.subject) +
+        " · " + esc(next.label) + " at " + esc(next.timeLabel);
+    }
+
+    function notify(title, body) {
+      if (!("Notification" in window)) {
+        // Fallback: visible message only
+        reminderMsg.textContent = title + " — " + body;
+        reminderMsg.className = "status-note success";
+        return;
+      }
+      if (Notification.permission === "granted") {
+        try {
+          new Notification(title, { body: body, tag: "sams-reading-" + Date.now() });
+        } catch (e) {
+          reminderMsg.textContent = title + " — " + body;
+          reminderMsg.className = "status-note success";
+        }
+      } else {
+        reminderMsg.textContent = title + " — " + body;
+        reminderMsg.className = "status-note success";
+      }
+    }
+
+    function requestPermission(cb) {
+      if (!("Notification" in window)) {
+        reminderMsg.textContent = "This browser does not support notifications. Reminders will only show on this page while it is open.";
+        reminderMsg.className = "status-note";
+        if (cb) cb(false);
+        return;
+      }
+      if (Notification.permission === "granted") {
+        if (cb) cb(true);
+        return;
+      }
+      if (Notification.permission === "denied") {
+        reminderMsg.textContent = "Notifications are blocked in this browser. You can still keep this page open to see on-page reminders.";
+        reminderMsg.className = "status-note";
+        if (cb) cb(false);
+        return;
+      }
+      Notification.requestPermission().then(function (perm) {
+        if (cb) cb(perm === "granted");
+      });
+    }
+
+    function setupReminders() {
+      clearTimers();
+      updateNextSlotUI();
+
+      if (!reminderEnabled || !plan) {
+        reminderMsg.textContent = reminderEnabled
+          ? "Generate a timetable first, then enable reminders."
+          : "Reminders are off.";
+        reminderMsg.className = "status-note";
+        return;
+      }
+
+      var day = todayDayName();
+      if (!day) {
+        reminderMsg.textContent = "No reading slots on Sunday in this plan. Reminders will run on Monday–Saturday.";
+        reminderMsg.className = "status-note";
+        return;
+      }
+
+      var list = getTodaysSlots();
+      var now = Date.now();
+      var scheduled = 0;
+
+      list.forEach(function (item) {
+        var fireAt = item.when.getTime() - leadMinutes * 60 * 1000;
+        var delay = fireAt - now;
+        if (delay < 0) return; // already passed
+        // Cap extremely long delays (browser may throttle, but still schedule today's)
+        if (delay > 24 * 60 * 60 * 1000) return;
+        var id = setTimeout(function () {
+          notify(
+            "Reading time – Sternfield SAMS",
+            item.subject + " · " + item.label + " at " + item.timeLabel
+          );
+          updateNextSlotUI();
+        }, delay);
+        timers.push(id);
+        scheduled++;
+      });
+
+      // Refresh "next slot" every minute
+      var tick = setInterval(updateNextSlotUI, 60 * 1000);
+      timers.push(tick);
+
+      if (scheduled === 0) {
+        reminderMsg.textContent = "No upcoming slots left today. Reminders will schedule again tomorrow when you open this page.";
+        reminderMsg.className = "status-note";
+      } else {
+        reminderMsg.textContent =
+          scheduled + " reminder" + (scheduled === 1 ? "" : "s") +
+          " set for today (" + leadMinutes + " min before each slot). Keep this tab open, or allow notifications.";
+        reminderMsg.className = "status-note success";
+      }
+    }
+
+    reminderToggle.addEventListener("change", function () {
+      reminderEnabled = reminderToggle.checked;
+      leadMinutes = Number(reminderMinutes.value) || 0;
+      persist();
+      if (reminderEnabled) {
+        requestPermission(function () {
+          setupReminders();
+        });
+      } else {
+        clearTimers();
+        reminderMsg.textContent = "Reminders turned off.";
+        reminderMsg.className = "status-note";
+        updateNextSlotUI();
+      }
+    });
+
+    reminderMinutes.addEventListener("change", function () {
+      leadMinutes = Number(reminderMinutes.value) || 0;
+      persist();
+      if (reminderEnabled) setupReminders();
+    });
+
+    document.getElementById("testReminderBtn").addEventListener("click", function () {
+      requestPermission(function (ok) {
+        notify(
+          "Test reminder – Sternfield SAMS",
+          "If you see this, reminders are working on this device."
+        );
+        reminderMsg.textContent = ok
+          ? "Test notification sent. If you did not see a popup, check browser notification settings."
+          : "On-page test message shown. Allow notifications for popup alerts.";
+        reminderMsg.className = "status-note success";
+      });
+    });
+
+    document.getElementById("addSubjectBtn").addEventListener("click", function () {
+      addSubject(customEl.value || selectEl.value);
+    });
+    customEl.addEventListener("keydown", function (e) {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        addSubject(customEl.value);
+      }
+    });
+    document.getElementById("generateBtn").addEventListener("click", generatePlan);
+    document.getElementById("clearSubjectsBtn").addEventListener("click", function () {
+      if (!subjects.length) return;
+      if (!confirm("Clear all subjects and the saved reading plan?")) return;
+      subjects = [];
+      plan = null;
+      panel.hidden = true;
+      clearTimers();
+      persist();
+      renderChips();
+      msgEl.textContent = "Subjects cleared.";
+      msgEl.className = "status-note";
+    });
+    document.getElementById("saveBtn").addEventListener("click", function () { persist(true); });
+    document.getElementById("printBtn").addEventListener("click", function () { window.print(); });
+
+    load();
+  })();
+  </script>
+<script src="../../js/theme.js">
+</script>
+<script>(function(){var s='college';try{s=localStorage.getItem('sams.activeSection')||'college'}catch(e){}var d=s+'-dashboard.html';document.querySelectorAll('.sidenav a').forEach(function(a){if(/dashboard\.html$/.test(a.getAttribute('href')||''))a.setAttribute('href',d)});})();</script><script src="../../js/section-sidebar.js"></script></body>
+</html>

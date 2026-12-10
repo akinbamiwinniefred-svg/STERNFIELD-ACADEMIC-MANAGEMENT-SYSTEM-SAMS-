@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>
+   Administrator · Customise School Calendar
+  </title>
+<link href="../../assets/icons/favicon.ico" rel="icon" sizes="any"/>
+<link href="../../assets/icons/favicon-32.png" rel="icon" sizes="32x32" type="image/png"/>
+<link href="../../assets/icons/favicon-16.png" rel="icon" sizes="16x16" type="image/png"/>
+<link href="../../assets/icons/apple-touch-icon.png" rel="apple-touch-icon"/>
+<link href="../../css/style.css" rel="stylesheet">
+<link href="../../css/dashboard.css" rel="stylesheet">
+<link href="../../css/enhance.css" rel="stylesheet">
+<script src="../../js/enhance.js"></script>
+<script>
+   (function(){try{var t=localStorage.getItem("sams.theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t);else if(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)document.documentElement.setAttribute("data-theme","dark");}catch(e){}})();
+  </script>
+<script src="../../js/sams-api-config.js"></script>
+<script src="../../js/sams-auth.js"></script>
+</link></link></link></head>
+<body data-admin-section="upper-primary" data-calendar-role="admin" data-sams-role="admin" data-sams-section="upper-primary">
+<div class="dash">
+<aside class="sidebar">
+<a class="brand" href="../../index.html">
+<img alt="Sternfield logo" src="../../assets/images/logo.jpeg"/>
+<span>
+      STERNFIELD
+      <small>
+       College · SAMS
+      </small>
+</span>
+</a>
+<nav class="sidenav"></nav>
+
+<div class="sidebar-footer" id="roleSidebarFooter"></div></aside>
+<main class="dashmain">
+<header class="topbar">
+<button class="mobile">
+      ☰
+     </button>
+<b>
+      Administrator Workspace
+     </b>
+<span class="pill">
+      Sternfield College
+     </span>
+</header>
+<div class="content">
+<div class="eyebrow">
+      SCHOOL MANAGEMENT
+     </div>
+<h1>
+      Customise School Calendar
+     </h1>
+<p>
+      Create and manage school-wide events. Teachers and students will be able to view published events.
+     </p>
+<section class="panel">
+<h3>
+       Calendar settings and events
+      </h3>
+<div class="calendar-toolbar">
+<button class="btn btn-secondary" id="calendarPrev" type="button">
+        ← Previous
+       </button>
+<b id="calendarTitle">
+</b>
+<button class="btn btn-secondary" id="calendarNext" type="button">
+        Next →
+       </button>
+<button class="btn btn-secondary" id="calendarToday" type="button">
+        Today
+       </button>
+</div>
+<div class="calendar-grid" id="calendarGrid">
+</div>
+<p class="status-note" id="calendarStatus" role="status">
+       Loading calendar…
+      </p>
+</section>
+<section class="panel">
+<h3>
+       Add or edit school event
+      </h3>
+<form class="event-form" id="eventForm">
+<input id="eventId" type="hidden"/>
+<label class="field">
+        Event title
+        <input id="eventTitle" maxlength="100" placeholder="e.g. Mid-term break" required=""/>
+</label>
+<label class="field">
+        Date
+        <input id="eventDate" required="" type="date"/>
+</label>
+<label class="field">
+        Time
+        <input id="eventTime" type="time"/>
+</label>
+<label class="field">
+        Category
+        <select id="eventCategory">
+<option>
+          Academic
+         </option>
+<option>
+          Examination
+         </option>
+<option>
+          Holiday
+         </option>
+<option>
+          Meeting
+         </option>
+<option>
+          Sports
+         </option>
+<option>
+          Social
+         </option>
+<option>
+          Other
+         </option>
+</select>
+</label>
+<label class="field">
+        Audience
+        <select id="eventAudience">
+<option value="All">
+          All school
+         </option>
+<option value="Teachers">
+          Teachers
+         </option>
+<option value="Students">
+          Students
+         </option>
+<option value="JS">
+          JS classes
+         </option>
+<option value="SS">
+          SS classes
+         </option>
+</select>
+</label>
+<label class="field span-2">
+        Description
+        <textarea id="eventDescription" maxlength="500" placeholder="Event details" rows="3"></textarea>
+</label>
+<div class="event-actions span-2">
+<button class="btn" id="eventSave" type="submit">
+         Save event
+        </button>
+<button class="btn btn-secondary" id="eventCancel" type="button">
+         Clear form
+        </button>
+</div>
+</form>
+</section>
+<section class="panel">
+<h3>
+       Upcoming events
+      </h3>
+<div id="upcomingEvents">
+<div class="empty">
+        Loading events…
+       </div>
+</div>
+</section>
+</div>
+</main>
+</div>
+<script src="../../js/dashboard.js">
+</script>
+<script src="../../js/sams-services.js">
+</script>
+<script src="../../js/calendar.js">
+</script>
+<script src="../../js/theme.js">
+</script>
+<script>(function(){var s='college';try{s=localStorage.getItem('sams.activeSection')||'college'}catch(e){}var d=s==='college'?'college-dashboard.html':s+'-dashboard.html';document.querySelectorAll('.sidenav a').forEach(function(a){if(/dashboard\.html$/.test(a.getAttribute('href')||''))a.setAttribute('href',d)});})();</script><script src="../../js/section-sidebar.js"></script></body>
+</html>

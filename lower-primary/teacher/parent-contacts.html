@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>
+   Class Teacher · Parent Contacts
+  </title>
+<link href="../../assets/icons/favicon.ico" rel="icon" sizes="any"/>
+<link href="../../assets/icons/favicon-32.png" rel="icon" sizes="32x32" type="image/png"/>
+<link href="../../assets/icons/favicon-16.png" rel="icon" sizes="16x16" type="image/png"/>
+<link href="../../assets/icons/apple-touch-icon.png" rel="apple-touch-icon"/>
+<link href="../../css/style.css" rel="stylesheet">
+<link href="../../css/dashboard.css" rel="stylesheet">
+<link href="../../css/enhance.css" rel="stylesheet">
+<script src="../../js/enhance.js"></script>
+<style>
+   .pc-tools .row { margin-bottom: 10px; }
+    .pc-tools label { display:block; font-size:12px; font-weight:700; color:#675b60; margin-bottom:4px; }
+    .pc-tools input, .pc-tools select, .pc-tools textarea {
+      width:100%; max-width:420px; min-height:40px; padding:9px 11px;
+      border:1px solid #ddd; border-radius:8px; font:inherit; box-sizing:border-box;
+    }
+    .pc-tools textarea { min-height:64px; resize:vertical; }
+    .pc-table { width:100%; border-collapse:collapse; font-size:14px; }
+    .pc-table th, .pc-table td { border:1px solid #e8dfe2; padding:10px 8px; text-align:left; vertical-align:top; }
+    .pc-table th { background:#f7eef1; color:#512b35; }
+    .pc-table tr:nth-child(even) { background:#fafafa; }
+    .pc-actions { display:flex; flex-direction:column; gap:6px; max-width:120px; }
+    .pc-actions .btn, .pc-actions a.btn { padding:8px 10px; font-size:12px; text-align:center; }
+    .tablewrap { overflow:auto; }
+  </style>
+<script>
+   (function(){try{var t=localStorage.getItem("sams.theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t);else if(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)document.documentElement.setAttribute("data-theme","dark");}catch(e){}})();
+  </script>
+<script src="../../js/sams-api-config.js"></script>
+<script src="../../js/sams-auth.js"></script>
+</link></link></link></head>
+<body data-sams-role="teacher" data-sams-section="lower-primary" data-teacher-section="lower-primary">
+<div class="dash">
+<aside class="sidebar">
+<a class="brand" href="../../index.html">
+<img alt="Sternfield logo" src="../../assets/images/logo.jpeg"/>
+<span>
+      STERNFIELD
+      <small>
+       College · SAMS
+      </small>
+</span>
+</a>
+<nav aria-label="Class teacher navigation" class="sidenav"></nav>
+
+<div class="sidebar-footer" id="roleSidebarFooter"></div></aside>
+<main class="dashmain">
+<header class="topbar">
+<button class="mobile" type="button">
+      ☰
+     </button>
+<b>
+      Class Teacher Workspace
+     </b>
+<span class="pill">
+      Sternfield College
+     </span>
+</header>
+<div class="content">
+<div class="eyebrow">
+      Class teacher
+     </div>
+<h1>
+      Parent Contacts
+     </h1>
+<p>
+      Register parent or guardian contacts for your class. With the backend connected, each saved number is automatically included in future school-wide broadcasts. Parents read announcements from the student portal.
+     </p>
+<section class="panel">
+<h3>
+       Add contact
+      </h3>
+<form class="pc-tools" id="addForm">
+<div class="row">
+<label for="cStudent">
+         Student name
+        </label>
+<input id="cStudent" maxlength="100" placeholder="Student full name" required=""/>
+</div>
+<div class="row">
+<label for="cAdm">
+         Admission number (optional)
+        </label>
+<input id="cAdm" maxlength="40" placeholder="e.g. SC/2026/001"/>
+</div>
+<div class="row">
+<label for="cParent">
+         Parent / guardian name
+        </label>
+<input id="cParent" maxlength="100" placeholder="Parent name" required=""/>
+</div>
+<div class="row">
+<label for="cPhone">
+         Phone
+        </label>
+<input id="cPhone" maxlength="30" placeholder="e.g. 0803…" required=""/>
+</div>
+<div class="row">
+<label for="cEmail">
+         Email (optional)
+        </label>
+<input id="cEmail" maxlength="120" placeholder="optional@email.com" type="email"/>
+</div>
+<div class="row">
+<label for="cNote">
+         Note (optional)
+        </label>
+<textarea id="cNote" maxlength="200" placeholder="e.g. Prefers calls after 4pm"></textarea>
+</div>
+<div class="row">
+<button class="btn" type="submit">
+         Save contact
+        </button>
+<button class="btn btn-secondary" style="margin-left:8px" type="reset">
+         Clear
+        </button>
+</div>
+<p class="status-note" id="formMsg" role="status">
+</p>
+</form>
+</section>
+<section class="panel">
+<h3>
+       Contact list
+      </h3>
+<div class="pc-tools">
+<div class="row">
+<label for="search">
+         Search
+        </label>
+<input id="search" placeholder="Student, parent, phone…" type="search"/>
+</div>
+</div>
+<div class="tablewrap">
+<table class="pc-table">
+<thead>
+<tr>
+<th>
+           Student
+          </th>
+<th>
+           Admission No.
+          </th>
+<th>
+           Parent / Guardian
+          </th>
+<th>
+           Phone
+          </th>
+<th>
+           Email
+          </th>
+<th>
+           Note
+          </th>
+<th>
+</th>
+</tr>
+</thead>
+<tbody id="tbody">
+</tbody>
+</table>
+</div>
+<p class="status-note" id="listMsg">
+</p>
+</section>
+</div>
+</main>
+</div>
+<script src="../../js/dashboard.js">
+</script>
+<script>
+   (function () {
+    var section=(function(){try{return localStorage.getItem("sams.activeSection")||"college"}catch(e){return "college"}})(), KEY="sams.teacher.parentContacts."+section+".v1", tbody=document.getElementById("tbody"), listMsg=document.getElementById("listMsg"), formMsg=document.getElementById("formMsg"), search=document.getElementById("search"), rows=[];
+    var backend=!!(window.SAMS_AUTH&&SAMS_AUTH.backend);
+    function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+    async function load(){if(backend){var r=await SAMS_AUTH.request('/api/teacher/parent-contacts');rows=r.items||[];}else{try{rows=JSON.parse(localStorage.getItem(KEY)||'[]');}catch(e){rows=[];}}render();}
+    function render(){var q=(search.value||'').toLowerCase().trim(), list=rows.filter(function(r){return [r.student,r.admissionNumber,r.parent,r.phone,r.email,r.note].join(' ').toLowerCase().includes(q);});list.sort(function(a,b){return (a.student||'').localeCompare(b.student||'');});tbody.innerHTML=list.length?list.map(function(r){return '<tr data-id="'+esc(r.id)+'"><td>'+esc(r.student)+'</td><td>'+esc(r.admissionNumber||'—')+'</td><td>'+esc(r.parent)+'</td><td><a href="tel:'+esc(r.phone)+'">'+esc(r.phone)+'</a></td><td>'+esc(r.email||'—')+'</td><td>'+esc(r.note||'—')+'</td><td><button type="button" class="btn btn-secondary" data-act="del">Delete</button></td></tr>';}).join(''):'<tr><td colspan="7">No contacts yet.</td></tr>';listMsg.textContent=list.length+' registered contacts';tbody.querySelectorAll('[data-act=del]').forEach(function(b){b.addEventListener('click',async function(){var id=b.closest('tr').dataset.id;if(!confirm('Delete this contact?'))return;try{if(backend)await SAMS_AUTH.request('/api/teacher/parent-contacts/'+encodeURIComponent(id),{method:'DELETE'});else{rows=rows.filter(function(x){return x.id!==id;});localStorage.setItem(KEY,JSON.stringify(rows));}await load();}catch(e){listMsg.textContent=e.message;}});});}
+    document.getElementById('addForm').addEventListener('submit',async function(e){e.preventDefault();var data={student:document.getElementById('cStudent').value.trim(),admissionNumber:document.getElementById('cAdm').value.trim(),parent:document.getElementById('cParent').value.trim(),phone:document.getElementById('cPhone').value.trim(),email:document.getElementById('cEmail').value.trim(),note:document.getElementById('cNote').value.trim()};try{if(backend){await SAMS_AUTH.request('/api/teacher/parent-contacts',{method:'POST',body:data});}else{data.id='preview-'+Date.now();rows.unshift(data);localStorage.setItem(KEY,JSON.stringify(rows));}formMsg.textContent=backend?'Saved to the school database. This number is automatically included in future school broadcasts.':'Saved in this browser preview only; connect the backend to register it school-wide.';formMsg.className='status-note success';e.target.reset();await load();}catch(err){formMsg.textContent=err.message;formMsg.className='status-note error';}});
+    search.addEventListener('input',render);load().catch(function(e){listMsg.textContent=e.message;});
+   })();
+  </script>
+<script src="../../js/theme.js">
+</script>
+<script>(function(){var s='college';try{s=localStorage.getItem('sams.activeSection')||'college'}catch(e){}var d=s+'-dashboard.html';document.querySelectorAll('.sidenav a').forEach(function(a){if(/dashboard\.html$/.test(a.getAttribute('href')||''))a.setAttribute('href',d)});})();</script><script src="../../js/section-sidebar.js"></script></body>
+</html>

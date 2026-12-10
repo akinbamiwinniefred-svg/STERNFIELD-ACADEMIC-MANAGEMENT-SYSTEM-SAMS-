@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <meta content="#C8102E" name="theme-color"/>
+  <meta content="Sternfield College ResultCraft school result generator. Create, print and save student reports." name="description">
+   <link href="manifest.webmanifest" rel="manifest"/>
+   <link href="../../../assets/icons/icon-192.png" rel="icon"/>
+   <link href="../../../assets/icons/icon-192.png" rel="apple-touch-icon"/>
+   <title>
+    SAMS Result Generator | Sternfield College
+   </title>
+  <link rel="icon" href="../../../assets/icons/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="../../../assets/icons/favicon-32.png" sizes="32x32">
+  <link rel="icon" type="image/png" href="../../../assets/icons/favicon-16.png" sizes="16x16">
+  <link rel="apple-touch-icon" href="../../../assets/icons/apple-touch-icon.png">
+
+   <link href="style.css" rel="stylesheet"/>
+   <script>
+    (function(){try{var t=localStorage.getItem("sams.theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t);else if(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)document.documentElement.setAttribute("data-theme","dark");}catch(e){}})();
+   </script>
+  </meta>
+   <script src="sams-api-config.js"></script>
+  <script src="../../../js/sams-auth.js"></script>
+   <script src="../../../js/enhance.js"></script>
+<link href="../../../css/enhance.css" rel="stylesheet"></head>
+ <body>
+  <header class="topbar no-print">
+   <a aria-label="ResultCraft home" class="brand" href="#">
+    <span class="brand-mark">
+     RC
+    </span>
+    <span>
+     <strong>
+      SAMS Result Generator
+     </strong>
+     <small>
+      Sternfield College · Teacher Workspace
+     </small>
+    </span>
+   </a>
+   <div class="top-actions">
+    <a class="btn btn-light" href="../generate-result.html">Back to Results &amp; Drafts</a>
+    <button class="btn btn-light" hidden="" id="installBtn" type="button">
+     Install app
+    </button>
+    <button class="btn btn-light" id="loadDemoBtn" type="button">
+     Load sample
+    </button>
+    <button class="btn btn-primary" id="printTopBtn" type="button">
+     Print / Save PDF
+    </button>
+   </div>
+  </header>
+  <main class="app-shell">
+   <section class="intro no-print">
+    <div>
+     <p class="eyebrow">
+      ACADEMIC REPORT BUILDER
+     </p>
+     <h1>
+      Create a Sternfield College student result.
+     </h1>
+     <p class="intro-copy">
+      Enter student details and scores, apply the school grading scale, preview the report, then print it or save it as a PDF.
+     </p>
+    </div>
+    <div class="intro-badge">
+     <span>
+      ✓
+     </span>
+     Auto-calculations
+    </div>
+   </section>
+   <div class="workspace">
+    <section class="editor no-print">
+     <div class="section-heading">
+      <div>
+       <p class="eyebrow">
+        STEP 1
+       </p>
+       <h2>
+        School &amp; student details
+       </h2>
+      </div>
+      <span class="step-number">
+       01
+      </span>
+     </div>
+     <form id="resultForm">
+      <div class="form-grid">
+       <label class="field span-2">
+        School name
+        <input id="schoolName" maxlength="90" required="" value="STERNFIELD COLLEGE"/>
+       </label>
+       <label class="field span-2">
+        School motto / slogan
+        <input id="schoolMotto" maxlength="120" placeholder="School motto" value="Raising Global Leaders"/>
+       </label>
+       <label class="field span-2">
+        School address / contact
+        <input id="schoolContact" maxlength="150" placeholder="School address, phone or email"/>
+       </label>
+       <label class="field span-2">
+        School logo
+        <input accept="image/png,image/jpeg,image/webp,image/svg+xml" id="schoolLogoInput" type="file"/>
+        <span class="hint">
+         Upload the official school logo. It will appear on the result and be included when sent to Admin.
+        </span>
+        <span class="logo-upload-preview">
+         <img alt="Current school logo preview" id="schoolLogoThumb" src="../../../assets/images/logo.jpeg"/>
+         <span id="schoolLogoFileName">
+          Current school logo
+         </span>
+        </span>
+       </label>
+       <label class="field">
+        Student's full name
+        <input id="studentName" maxlength="100" placeholder="Enter full name" required=""/>
+       </label>
+       <label class="field">
+        Admission number
+        <input id="admissionNo" maxlength="40" placeholder="e.g. SC/2024/018"/>
+       </label>
+       <label class="field">
+        Class
+        <select id="studentClass" required="">
+         <option value="">
+          Select class
+         </option>
+         <option value="JS1">
+          JS1
+         </option>
+         <option value="JS2">
+          JS2
+         </option>
+         <option value="JS3">
+          JS3
+         </option>
+         <option value="SS1">
+          SS1
+         </option>
+         <option value="SS2">
+          SS2
+         </option>
+         <option value="SS3">
+          SS3
+         </option>
+        </select>
+       </label>
+       <label class="field">
+        Class arm
+        <select id="classArm">
+         <option value="Apex">
+          Apex
+         </option>
+         <option value="Crest">
+          Crest
+         </option>
+         <option value="Zenith">
+          Zenith
+         </option>
+         <option value="Peak">
+          Peak
+         </option>
+        </select>
+       </label>
+       <label class="field">
+        Term
+        <select id="term">
+         <option>
+          First Term
+         </option>
+         <option>
+          Second Term
+         </option>
+         <option selected="">
+          Third Term
+         </option>
+        </select>
+       </label>
+       <label class="field">
+        Academic session
+        <input id="session" maxlength="30" value="2026/2027"/>
+       </label>
+       <label class="field">
+        Days school opened
+        <input id="daysOpened" max="400" min="0" placeholder="e.g.  hundred" type="number" value="100"/>
+       </label>
+       <label class="field">
+        Days present
+        <input id="daysPresent" max="400" min="0" placeholder="e.g. 95" type="number" value="95"/>
+       </label>
+       <label class="field">
+        Next term begins
+        <input id="nextTerm" maxlength="80" placeholder="e.g. Monday, 11 January 2027"/>
+       </label>
+       <label class="field">
+        Promotion status
+        <input id="promotion" maxlength="60" placeholder="e.g. PROMOTED TO SS 2"/>
+       </label>
+       <label class="field span-2">
+        Student photograph
+        <input accept="image/*" id="studentPhoto" type="file"/>
+        <small class="hint">
+         Optional. The image stays in this browser session and is not uploaded.
+        </small>
+       </label>
+      </div>
+      <div class="section-heading compact">
+       <div>
+        <p class="eyebrow">
+         STEP 2
+        </p>
+        <h2>
+         Subjects &amp; scores
+        </h2>
+       </div>
+       <button class="btn btn-outline btn-small" id="addSubjectBtn" type="button">
+        ＋ Add subject
+       </button>
+      </div>
+      <p class="muted small">
+       Enter Test (out of 40) and Exam (out of 60). The Total /100 calculates automatically for every term. For Third Term, also enter the First Term and Second Term totals; the report will show all five score columns. SS2 cumulative averages are calculated automatically.
+      </p>
+      <div class="subjects-wrap">
+       <table class="entry-table">
+        <thead>
+         <tr>
+          <th>
+           Subject
+          </th>
+          <th>
+           Test /40
+          </th>
+          <th>
+           Exam /60
+          </th>
+          <th>
+           Total /100
+          </th>
+          <th class="previous-term-col">
+           First Term /100
+          </th>
+          <th class="previous-term-col">
+           Second Term /100
+          </th>
+          <th>
+          </th>
+         </tr>
+        </thead>
+        <tbody id="subjectRows">
+        </tbody>
+       </table>
+      </div>
+      <div class="section-heading compact">
+       <div>
+        <p class="eyebrow">
+         STEP 3
+        </p>
+        <h2>
+         Grading rules
+        </h2>
+       </div>
+       <button aria-expanded="false" class="btn btn-outline btn-small" id="toggleGradingBtn" type="button">
+        Configure
+       </button>
+      </div>
+      <div class="grading-panel" hidden="" id="gradingPanel">
+       <div class="form-grid">
+        <label class="field">
+         Maximum CA score
+         <input id="maxCA" max="100" min="1" type="number" value="40"/>
+        </label>
+        <label class="field">
+         Maximum exam score
+         <input id="maxExam" max="100" min="1" type="number" value="60"/>
+        </label>
+       </div>
+       <p class="hint">
+        Set grade minimums from highest to lowest. These example rules are editable and should be replaced with your school's approved scale.
+       </p>
+       <div class="grade-rules" id="gradeRules">
+       </div>
+       <button class="btn btn-outline btn-small" id="addGradeBtn" type="button">
+        ＋ Add grade
+       </button>
+      </div>
+      <div class="section-heading compact">
+       <div>
+        <p class="eyebrow">
+         STEP 4
+        </p>
+        <h2>
+         Comments &amp; assessment
+        </h2>
+       </div>
+      </div>
+      <div class="form-grid">
+       <label class="field span-2">
+        Class teacher's comment
+        <textarea id="teacherComment" maxlength="220" placeholder="Teacher's comment" rows="2"></textarea>
+       </label>
+       <label class="field span-2">
+        Principal's comment
+        <textarea id="principalComment" maxlength="220" placeholder="Principal's comment" rows="2"></textarea>
+       </label>
+       <label class="field">
+        Class teacher's name
+        <input id="teacherName" maxlength="80" placeholder="Teacher's name"/>
+       </label>
+       <label class="field">
+        Principal's name
+        <input id="principalName" maxlength="80" placeholder="Principal's name"/>
+       </label>
+       <label class="field">
+        School closes
+        <input id="schoolCloses" maxlength="80" placeholder="e.g. Friday, 18 December 2026"/>
+       </label>
+       <label class="field">
+        Overall remark
+        <input id="overallRemark" maxlength="100" placeholder="e.g. Good performance"/>
+       </label>
+      </div>
+      <div class="section-heading compact">
+       <div>
+        <p class="eyebrow">
+         STEP 5
+        </p>
+        <h2>
+         Psychomotor &amp; affective skills
+        </h2>
+       </div>
+      </div>
+      <p class="muted small">
+       Choose a rating for each skill. These ratings are not included in academic totals.
+      </p>
+      <div class="form-grid" id="skillsFields">
+      </div>
+      <div class="form-actions">
+       <button class="btn btn-primary" type="submit">
+        Update result preview
+       </button>
+       <button class="btn btn-primary" id="sendToAdminBtn" type="button">
+        Send result to Admin for review
+       </button>
+       <button class="btn btn-light" id="resetBtn" type="button">
+        Clear form
+       </button>
+      </div>
+      <p class="hint privacy-note">
+       After completing a result, select “Send result to Admin for review”. Submission requires the SAMS backend and a signed-in teacher account. A result is not published until an administrator approves it.
+      </p>
+      <p aria-live="polite" class="submission-status" id="submissionStatus" role="status">
+      </p>
+     </form>
+    </section>
+    <section class="preview-column">
+     <div class="preview-toolbar no-print">
+      <div>
+       <p class="eyebrow">
+        LIVE PREVIEW
+       </p>
+       <h2>
+        Student report card
+       </h2>
+      </div>
+      <button class="btn btn-primary" id="printBtn" type="button">
+       Print / Save PDF
+      </button>
+     </div>
+     <article aria-label="Student result report" class="report" id="reportCard">
+      <header class="report-header">
+       <img alt="School logo" class="crest" id="outSchoolLogo" src="../../../assets/images/logo.jpeg"/>
+       <div class="school-title">
+        <h2 id="outSchoolName">
+         YOUR SCHOOL NAME
+        </h2>
+        <p id="outMotto">
+         School motto / slogan
+        </p>
+        <small id="outContact">
+         School address and contact
+        </small>
+       </div>
+       <div class="report-photo" id="photoFrame">
+        <span>
+         STUDENT
+         <br/>
+         PHOTO
+        </span>
+       </div>
+      </header>
+      <div class="report-title">
+       STUDENT ACADEMIC REPORT
+      </div>
+      <div class="student-meta">
+       <div>
+        <span>
+         STUDENT NAME
+        </span>
+        <strong id="outStudentName">
+         Student's full name
+        </strong>
+       </div>
+       <div>
+        <span>
+         ADMISSION NO.
+        </span>
+        <strong id="outAdmission">
+         —
+        </strong>
+       </div>
+       <div>
+        <span>
+         CLASS
+        </span>
+        <strong id="outClass">
+         —
+        </strong>
+       </div>
+       <div>
+        <span>
+         CLASS ARM
+        </span>
+        <strong id="outArm">
+         —
+        </strong>
+       </div>
+       <div>
+        <span>
+         TERM
+        </span>
+        <strong id="outTerm">
+         Third Term
+        </strong>
+       </div>
+       <div>
+        <span>
+         SESSION
+        </span>
+        <strong id="outSession">
+         2026/2027
+        </strong>
+       </div>
+       <div>
+        <span>
+         DAYS OPENED
+        </span>
+        <strong id="outOpened">
+         100
+        </strong>
+       </div>
+       <div>
+        <span>
+         DAYS PRESENT
+        </span>
+        <strong id="outPresent">
+         95
+        </strong>
+       </div>
+      </div>
+      <div class="table-title">
+       ACADEMIC PERFORMANCE
+      </div>
+      <table class="report-table">
+       <thead id="outSubjectHead">
+        <tr>
+         <th>
+          SUBJECTS
+         </th>
+         <th>
+          TEST /40
+         </th>
+         <th>
+          EXAM /60
+         </th>
+         <th>
+          TOTAL /100
+         </th>
+         <th>
+          GRADE
+         </th>
+         <th>
+          REMARK
+         </th>
+        </tr>
+       </thead>
+       <tbody id="outSubjectRows">
+       </tbody>
+       <tfoot>
+        <tr>
+         <th colspan="3">
+          TOTAL MARKS OBTAINABLE
+         </th>
+         <td id="outObtainable">
+          1000
+         </td>
+         <th colspan="2">
+          TOTAL MARKS SCORED:
+          <span id="outTotal">
+           —
+          </span>
+         </th>
+        </tr>
+        <tr>
+         <th colspan="3">
+          CUMULATIVE AVERAGE
+         </th>
+         <td colspan="3" id="outAverage">
+          —
+         </td>
+        </tr>
+       </tfoot>
+      </table>
+      <div class="term-averages">
+       <div>
+        <span>
+         1ST TERM AVERAGE
+        </span>
+        <strong>
+         —
+        </strong>
+       </div>
+       <div>
+        <span>
+         2ND TERM AVERAGE
+        </span>
+        <strong>
+         —
+        </strong>
+       </div>
+       <div>
+        <span>
+         3RD TERM AVERAGE
+        </span>
+        <strong id="outTermAverage">
+         —
+        </strong>
+       </div>
+       <div>
+        <span>
+         CUMULATIVE AVERAGE
+        </span>
+        <strong id="outCumAverage">
+         —
+        </strong>
+       </div>
+      </div>
+      <div class="report-subheading">
+       PSYCHOMOTOR &amp; AFFECTIVE DISPOSITION
+      </div>
+      <table class="report-table skills-table">
+       <thead>
+        <tr>
+         <th>
+          ASSESSMENT
+         </th>
+         <th>
+          EXCELLENT
+         </th>
+         <th>
+          VERY GOOD
+         </th>
+         <th>
+          GOOD
+         </th>
+         <th>
+          FAIR
+         </th>
+         <th>
+          POOR
+         </th>
+        </tr>
+       </thead>
+       <tbody id="outSkillsRows">
+       </tbody>
+      </table>
+      <div class="comments-grid">
+       <div class="comment-box">
+        <span>
+         CLASS TEACHER'S COMMENT
+        </span>
+        <p id="outTeacherComment">
+         —
+        </p>
+        <small>
+         Teacher:
+         <b id="outTeacherName">
+          —
+         </b>
+        </small>
+       </div>
+       <div class="comment-box">
+        <span>
+         PRINCIPAL'S COMMENT
+        </span>
+        <p id="outPrincipalComment">
+         —
+        </p>
+        <small>
+         Principal:
+         <b id="outPrincipalName">
+          —
+         </b>
+        </small>
+       </div>
+      </div>
+      <div class="report-footer">
+       <div>
+        <span>
+         SCHOOL CLOSES
+        </span>
+        <strong id="outCloses">
+         —
+        </strong>
+       </div>
+       <div>
+        <span>
+         NEXT TERM BEGINS
+        </span>
+        <strong id="outNextTerm">
+         —
+        </strong>
+       </div>
+       <div class="promotion" id="outPromotion">
+        PROMOTION STATUS
+       </div>
+       <p id="outOverallRemark">
+        Overall remark will appear here.
+       </p>
+      </div>
+      <div class="report-bottom">
+       <span>
+        Sternfield Academic Management System
+       </span>
+       <span>
+        Official school use
+       </span>
+      </div>
+     </article>
+     <p class="preview-note no-print">
+      Tip: use your browser's print dialog and choose “Save as PDF”. For the closest match, select A4 paper and enable background graphics.
+     </p>
+    </section>
+   </div>
+  </main>
+  
+  <script src="sams-api.js">
+  </script>
+  <script src="app.js">
+  </script>
+  <script>
+   if ("serviceWorker" in navigator && location.protocol !== "file:") { window.addEventListener("load", () => navigator.serviceWorker.register("service-worker.js").catch(() => {})); }
+  </script>
+  <script src="../../../js/theme.js">
+  </script>
+ </body>
+</html>
+

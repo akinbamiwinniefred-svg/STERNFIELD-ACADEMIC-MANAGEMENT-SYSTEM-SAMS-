@@ -1,0 +1,1058 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>
+   Subject Teacher Register | Sternfield SAMS
+  </title>
+<link href="../../assets/icons/favicon.ico" rel="icon" sizes="any"/>
+<link href="../../assets/icons/favicon-32.png" rel="icon" sizes="32x32" type="image/png"/>
+<link href="../../assets/icons/favicon-16.png" rel="icon" sizes="16x16" type="image/png"/>
+<link href="../../assets/icons/apple-touch-icon.png" rel="apple-touch-icon"/>
+<link href="../../css/style.css" rel="stylesheet">
+<link href="../../css/dashboard.css" rel="stylesheet">
+<link href="../../css/attendance.css" rel="stylesheet">
+<link href="../../css/enhance.css" rel="stylesheet">
+<script src="../../js/enhance.js"></script>
+<script>
+   (function(){try{var t=localStorage.getItem("sams.theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t);else if(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)document.documentElement.setAttribute("data-theme","dark");}catch(e){}})();
+  </script>
+<script src="../../js/sams-api-config.js"></script>
+<script src="../../js/sams-auth.js"></script>
+</link></link></link></link></head>
+<body data-sams-role="subject-teacher" data-sams-section="college" data-teacher-section="college">
+<div class="dash">
+<aside class="sidebar">
+<a class="brand" href="../../index.html">
+<img alt="Sternfield logo" src="../../assets/images/logo.jpeg"/>
+<span>
+      STERNFIELD
+      <small>
+       College · SAMS
+      </small>
+</span>
+</a>
+<nav aria-label="Subject teacher navigation" class="sidenav"></nav>
+
+<div class="sidebar-footer" id="roleSidebarFooter"></div></aside>
+<main class="dashmain">
+<header class="topbar">
+<button aria-label="Toggle navigation" class="mobile">
+      ☰
+     </button>
+<b>
+      Subject Teacher Workspace
+     </b>
+<span class="pill">
+      Sternfield College
+     </span>
+</header>
+<div class="content">
+<div class="eyebrow">
+      SUBJECT TEACHER
+     </div>
+<h1>
+      Subject Attendance &amp; Academic Report Register
+     </h1>
+<p>
+      Matches the school physical register: daily attendance grid (Mon–Fri × 11 weeks) + full Academic Report for First, Second and Third Term. Saved on this device only. Completely separate from Class Teacher attendance.
+     </p>
+<section class="panel st-register">
+<div>
+<h3 style="margin-bottom:2px;font-size:15px">
+        My Subject Tabs
+       </h3>
+<p class="reg-legend">
+        Create a tab for every subject you teach.
+       </p>
+<div class="field" style="margin:10px 0 8px;max-width:320px">
+<label for="subject-search">
+         Search subject
+        </label>
+<input autocomplete="off" id="subject-search" placeholder="Type subject name to find a tab…" type="search"/>
+</div>
+<div aria-label="Subjects" class="subject-tabs" id="subject-tabs" role="tablist">
+</div>
+</div>
+<div class="reg-controls">
+<div class="field subject-name">
+<label for="subject-name">
+         Subject name
+        </label>
+<input autocomplete="off" id="subject-name" placeholder="e.g. Mathematics" type="text"/>
+</div>
+<div class="field">
+<label for="att-class">
+         Class
+        </label>
+<select id="att-class">
+<option value="JS1">
+          JS1
+         </option>
+<option value="JS2">
+          JS2
+         </option>
+<option value="JS3">
+          JS3
+         </option>
+<option value="SS1">
+          SS1
+         </option>
+<option value="SS2">
+          SS2
+         </option>
+<option value="SS3">
+          SS3
+         </option>
+</select>
+</div>
+<div class="field">
+<label for="att-arm">
+         Arm
+        </label>
+<select id="att-arm">
+<option value="Apex">
+          Apex
+         </option>
+<option value="Crest">
+          Crest
+         </option>
+<option value="Zenith">
+          Zenith
+         </option>
+<option value="Peak">
+          Peak
+         </option>
+</select>
+</div>
+<div class="field">
+<label for="att-session">
+         Academic session
+        </label>
+<input id="att-session" placeholder="e.g. 2026/2027" type="text" value="2026/2027"/>
+</div>
+<button class="btn" id="load-register" type="button">
+        Load / Create Register
+       </button>
+</div>
+<div class="reg-meta">
+<strong id="register-caption">
+        Select subject, class and arm → click Load
+       </strong>
+<span class="reg-legend">
+        Click day cell: blank → P → A → L  ·  Scores auto-calculate Tot CA / Total / Grade
+       </span>
+</div>
+<div id="print-area">
+<div class="register-scroll">
+<div class="register-sheet">
+<div class="sheet-heading">
+<h2>
+           STERNFIELD COLLEGE
+          </h2>
+<p>
+           RAISING GLOBAL LEADERS · SUBJECT ATTENDANCE AND ACADEMIC REPORT REGISTER
+          </p>
+</div>
+<div class="sheet-meta" id="sheet-meta">
+<span>
+           Subject: —
+          </span>
+<span>
+           Class / Arm: —
+          </span>
+<span>
+           Session: —
+          </span>
+</div>
+<table aria-label="Subject attendance and academic report register" class="register-table">
+<thead>
+<tr>
+<th class="sn" rowspan="3">
+             No.
+            </th>
+<th class="name-col" rowspan="3">
+             Name of Pupils
+            </th>
+<th class="adm-col" rowspan="3">
+             Adm. No.
+            </th>
+<th class="group" colspan="55">
+             CLASS ATTENDANCE (Week 1 – Week 11 · Daily Mon–Fri)
+            </th>
+<th class="group term-h" colspan="27">
+             ACADEMIC REPORT
+            </th>
+</tr>
+<tr>
+<th class="week-label" colspan="5">
+             Wk 1
+            </th>
+<th class="week-label" colspan="5">
+             Wk 2
+            </th>
+<th class="week-label" colspan="5">
+             Wk 3
+            </th>
+<th class="week-label" colspan="5">
+             Wk 4
+            </th>
+<th class="week-label" colspan="5">
+             Wk 5
+            </th>
+<th class="week-label" colspan="5">
+             Wk 6
+            </th>
+<th class="week-label" colspan="5">
+             Wk 7
+            </th>
+<th class="week-label" colspan="5">
+             Wk 8
+            </th>
+<th class="week-label" colspan="5">
+             Wk 9
+            </th>
+<th class="week-label" colspan="5">
+             Wk 10
+            </th>
+<th class="week-label" colspan="5">
+             Wk 11
+            </th>
+<th class="term-h" colspan="9">
+             FIRST TERM
+            </th>
+<th class="term-h" colspan="9">
+             SECOND TERM
+            </th>
+<th class="term-h" colspan="9">
+             THIRD TERM
+            </th>
+</tr>
+<tr>
+<th class="day-h">
+             M
+            </th>
+<th class="day-h">
+             T
+            </th>
+<th class="day-h">
+             W
+            </th>
+<th class="day-h">
+             T
+            </th>
+<th class="day-h">
+             F
+            </th>
+<th class="day-h">
+             M
+            </th>
+<th class="day-h">
+             T
+            </th>
+<th class="day-h">
+             W
+            </th>
+<th class="day-h">
+             T
+            </th>
+<th class="day-h">
+             F
+            </th>
+<th class="day-h">
+             M
+            </th>
+<th class="day-h">
+             T
+            </th>
+<th class="day-h">
+             W
+            </th>
+<th class="day-h">
+             T
+            </th>
+<th class="day-h">
+             F
+            </th>
+<th class="day-h">
+             M
+            </th>
+<th class="day-h">
+             T
+            </th>
+<th class="day-h">
+             W
+            </th>
+<th class="day-h">
+             T
+            </th>
+<th class="day-h">
+             F
+            </th>
+<th class="day-h">
+             M
+            </th>
+<th class="day-h">
+             T
+            </th>
+<th class="day-h">
+             W
+            </th>
+<th class="day-h">
+             T
+            </th>
+<th class="day-h">
+             F
+            </th>
+<th class="day-h">
+             M
+            </th>
+<th class="day-h">
+             T
+            </th>
+<th class="day-h">
+             W
+            </th>
+<th class="day-h">
+             T
+            </th>
+<th class="day-h">
+             F
+            </th>
+<th class="day-h">
+             M
+            </th>
+<th class="day-h">
+             T
+            </th>
+<th class="day-h">
+             W
+            </th>
+<th class="day-h">
+             T
+            </th>
+<th class="day-h">
+             F
+            </th>
+<th class="day-h">
+             M
+            </th>
+<th class="day-h">
+             T
+            </th>
+<th class="day-h">
+             W
+            </th>
+<th class="day-h">
+             T
+            </th>
+<th class="day-h">
+             F
+            </th>
+<th class="day-h">
+             M
+            </th>
+<th class="day-h">
+             T
+            </th>
+<th class="day-h">
+             W
+            </th>
+<th class="day-h">
+             T
+            </th>
+<th class="day-h">
+             F
+            </th>
+<th class="day-h">
+             M
+            </th>
+<th class="day-h">
+             T
+            </th>
+<th class="day-h">
+             W
+            </th>
+<th class="day-h">
+             T
+            </th>
+<th class="day-h">
+             F
+            </th>
+<th class="day-h">
+             M
+            </th>
+<th class="day-h">
+             T
+            </th>
+<th class="day-h">
+             W
+            </th>
+<th class="day-h">
+             T
+            </th>
+<th class="day-h">
+             F
+            </th>
+<th class="score-cell">
+             Test 1
+            </th>
+<th class="score-cell">
+             Project
+            </th>
+<th class="score-cell">
+             Assignment
+            </th>
+<th class="score-cell">
+             Classwork
+            </th>
+<th class="score-cell">
+             Test 2
+            </th>
+<th class="score-cell">
+             Total CA
+            </th>
+<th class="score-cell">
+             Exam
+            </th>
+<th class="score-cell">
+             Total
+            </th>
+<th class="grade-cell">
+             Grade
+            </th>
+<th class="score-cell">
+             Test 1
+            </th>
+<th class="score-cell">
+             Project
+            </th>
+<th class="score-cell">
+             Assignment
+            </th>
+<th class="score-cell">
+             Classwork
+            </th>
+<th class="score-cell">
+             Test 2
+            </th>
+<th class="score-cell">
+             Total CA
+            </th>
+<th class="score-cell">
+             Exam
+            </th>
+<th class="score-cell">
+             Total
+            </th>
+<th class="grade-cell">
+             Grade
+            </th>
+<th class="score-cell">
+             Test 1
+            </th>
+<th class="score-cell">
+             Project
+            </th>
+<th class="score-cell">
+             Assignment
+            </th>
+<th class="score-cell">
+             Classwork
+            </th>
+<th class="score-cell">
+             Test 2
+            </th>
+<th class="score-cell">
+             Total CA
+            </th>
+<th class="score-cell">
+             Exam
+            </th>
+<th class="score-cell">
+             Total
+            </th>
+<th class="grade-cell">
+             Grade
+            </th>
+</tr>
+</thead>
+<tbody id="register-body">
+<tr>
+<td colspan="85" style="padding:32px;text-align:center;font-size:13px;color:#64748b">
+             Select subject, class &amp; arm, then click
+             <b>
+              Load / Create Register
+             </b>
+</td>
+</tr>
+</tbody>
+<tfoot>
+<tr id="register-summary">
+<th colspan="3">
+             TOTALS
+            </th>
+<th colspan="55">
+             Present: —   Absent: —   Late: —
+            </th>
+<th colspan="27">
+             Academic scores entered by subject teacher
+            </th>
+</tr>
+</tfoot>
+</table>
+<div class="sig-line">
+<span>
+           Subject Teacher's Name / Signature:
+           <span id="signature-name">
+            ______________________________
+           </span>
+</span>
+<span>
+           Prepared for Sternfield College
+          </span>
+</div>
+</div>
+</div>
+</div>
+<div class="student-tools">
+<input autocomplete="off" id="new-student-name" placeholder="Student full name" type="text"/>
+<input autocomplete="off" id="new-student-adm" placeholder="Admission number" type="text"/>
+<button class="btn btn-secondary" id="add-student" type="button">
+        Add Student
+       </button>
+<button class="btn btn-secondary" id="add-blank-rows" type="button">
+        +5 blank rows
+       </button>
+</div>
+<div class="register-actions">
+<button class="btn" id="save-register" type="button">
+        Save Register
+       </button>
+<!-- Subject register stays on this device only; not sent to Admin -->
+<button class="btn btn-secondary" id="print-register" type="button">
+        Print Register
+       </button>
+<button class="btn btn-secondary" id="export-register" type="button">
+        Export CSV
+       </button>
+</div>
+<p aria-live="polite" class="register-status" id="register-status">
+</p>
+</section>
+</div>
+</main>
+</div>
+<script src="../../js/dashboard.js">
+</script>
+<script src="../../js/sams-services.js">
+</script>
+<script>
+   (function () {
+  "use strict";
+
+  const SUBJECTS_KEY    = `sams.subject.attendance.subjects.${localStorage.getItem("sams.activeSection") || "college"}.v3`;
+  const DATA_KEY        = `sams.subject.attendance.registers.${localStorage.getItem("sams.activeSection") || "college"}.v3`;
+  const SUBMISSIONS_KEY = `sams.subject.attendance.submissions.${localStorage.getItem("sams.activeSection") || "college"}.v3`;
+
+  const $ = id => document.getElementById(id);
+  const DAYS = ["M", "T", "W", "T", "F"];
+  const TERMS = ["first", "second", "third"];
+  const SCORE_FIELDS = ["test1", "proj", "assign", "note", "test2", "totalCa", "exam", "total", "grade"];
+
+  const demo = {
+    "JS1|Apex": [
+      ["Adebayo, Tunde", "SF/JS1/001"], ["Chukwu, Ada", "SF/JS1/002"], ["Ibrahim, Yusuf", "SF/JS1/003"],
+      ["Okoro, Chioma", "SF/JS1/004"], ["Bello, Fatima", "SF/JS1/005"], ["Eze, Chinedu", "SF/JS1/006"],
+      ["Mohammed, Aisha", "SF/JS1/007"], ["Okafor, Ifeanyi", "SF/JS1/008"], ["Suleiman, Halima", "SF/JS1/009"],
+      ["Williams, David", "SF/JS1/010"], ["Ojo, Blessing", "SF/JS1/011"], ["Nwachukwu, Emeka", "SF/JS1/012"],
+      ["Akinola, Grace", "SF/JS1/013"], ["Bassey, Eno", "SF/JS1/014"], ["Danjuma, Musa", "SF/JS1/015"],
+      ["Eze, Ngozi", "SF/JS1/016"], ["Fadeyi, Tobi", "SF/JS1/017"], ["Garba, Amina", "SF/JS1/018"],
+      ["Hassan, Ibrahim", "SF/JS1/019"], ["Ike, Chisom", "SF/JS1/020"], ["Jibril, Fatima", "SF/JS1/021"],
+      ["Kalu, Chidi", "SF/JS1/022"]
+    ],
+    "JS2|Apex": [
+      ["Adeyemi, Blessing", "SF/JS2/001"], ["Balogun, Kunle", "SF/JS2/002"], ["Danladi, Grace", "SF/JS2/003"],
+      ["Emeka, John", "SF/JS2/004"], ["Folarin, Ruth", "SF/JS2/005"]
+    ]
+  };
+
+  let subjects = read(SUBJECTS_KEY, ["Mathematics", "English Language"]);
+  let activeSubject = subjects[0] || "";
+  let students = [];
+  let loaded = false;
+
+  function read(k, fallback) {
+    try {
+      const v = JSON.parse(localStorage.getItem(k));
+      return v ?? fallback;
+    } catch (e) {
+      return fallback;
+    }
+  }
+  function write(k, v) {
+    localStorage.setItem(k, JSON.stringify(v));
+  }
+  function clean(s) {
+    return String(s ?? "").replace(/[&<>"']/g, c =>
+      ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])
+    );
+  }
+  function num(v) {
+    const n = parseFloat(String(v).replace(/[^\d.]/g, ""));
+    return isNaN(n) ? 0 : n;
+  }
+
+  function currentKey() {
+    return [
+      activeSubject,
+      $("att-class").value,
+      $("att-arm").value,
+      $("att-session").value.trim() || "default"
+    ].join("|");
+  }
+
+  function blankScores() {
+    return {
+      first:  { test1: "", proj: "", assign: "", note: "", test2: "", totalCa: "", exam: "", total: "", grade: "" },
+      second: { test1: "", proj: "", assign: "", note: "", test2: "", totalCa: "", exam: "", total: "", grade: "" },
+      third:  { test1: "", proj: "", assign: "", note: "", test2: "", totalCa: "", exam: "", total: "", grade: "" }
+    };
+  }
+
+  function blankStudent(name, adm) {
+    return {
+      name: name || "",
+      adm: adm || "",
+      attendance: Array.from({ length: 11 }, () => Array(5).fill("")),
+      scores: blankScores()
+    };
+  }
+
+  function normalizeStudent(raw) {
+    if (!raw) return blankStudent("", "");
+    const s = blankStudent(raw.name || "", raw.adm || "");
+    if (Array.isArray(raw.attendance)) {
+      if (Array.isArray(raw.attendance[0])) {
+        raw.attendance.forEach((w, i) => {
+          if (i < 11) s.attendance[i] = (w || []).slice(0, 5).map(x => x || "");
+        });
+      } else {
+        raw.attendance.forEach((v, i) => {
+          if (i < 11 && v) s.attendance[i][0] = v;
+        });
+      }
+    }
+    if (raw.scores && typeof raw.scores === "object") {
+      TERMS.forEach(t => {
+        if (raw.scores[t]) Object.assign(s.scores[t], raw.scores[t]);
+      });
+    } else {
+      if (raw.ca1 !== undefined) s.scores.first.test1 = raw.ca1 || "";
+      if (raw.ca2 !== undefined) s.scores.first.test2 = raw.ca2 || "";
+      if (raw.test !== undefined) s.scores.first.note = raw.test || "";
+      if (raw.exam !== undefined) s.scores.first.exam = raw.exam || "";
+      if (raw.total !== undefined) s.scores.first.total = raw.total || "";
+      if (raw.grade !== undefined) s.scores.first.grade = raw.grade || "";
+    }
+    return s;
+  }
+
+  function ensureSubject(name) {
+    name = (name || "").trim();
+    if (!name) return false;
+    if (!subjects.some(s => s.toLowerCase() === name.toLowerCase())) {
+      subjects.push(name);
+    }
+    activeSubject = subjects.find(s => s.toLowerCase() === name.toLowerCase());
+    write(SUBJECTS_KEY, subjects);
+    renderTabs();
+    $("subject-name").value = activeSubject;
+    return true;
+  }
+
+  function renderTabs() {
+    const host = $("subject-tabs");
+    host.innerHTML = "";
+    const q = (($("subject-search") && $("subject-search").value) || "").trim().toLowerCase();
+    const visible = !q ? subjects.slice() : subjects.filter(s => String(s).toLowerCase().indexOf(q) !== -1);
+    if (q && !visible.length) {
+      const empty = document.createElement("span");
+      empty.className = "status-note";
+      empty.textContent = "No subject tab matches \"" + q + "\".";
+      host.appendChild(empty);
+    }
+    visible.forEach(s => {
+      const wrap = document.createElement("span");
+      wrap.className = "subject-tab-wrap";
+      wrap.style.display = "inline-flex";
+      wrap.style.alignItems = "center";
+      wrap.style.gap = "0";
+      wrap.style.marginRight = "6px";
+
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "subject-tab";
+      b.textContent = s;
+      b.setAttribute("role", "tab");
+      b.setAttribute("aria-selected", String(s === activeSubject));
+      b.addEventListener("click", () => {
+        saveCurrent(false);
+        activeSubject = s;
+        $("subject-name").value = s;
+        renderTabs();
+        if (loaded) loadRegister();
+      });
+
+      const del = document.createElement("button");
+      del.type = "button";
+      del.className = "subject-tab-del";
+      del.setAttribute("aria-label", "Delete subject " + s);
+      del.title = "Delete this subject tab";
+      del.textContent = "×";
+      del.style.cssText = "border:1px solid #e8dfe2;background:#fff;color:#9e1026;border-radius:0 8px 8px 0;padding:6px 10px;cursor:pointer;font-size:16px;line-height:1;margin-left:-1px";
+      del.addEventListener("click", e => {
+        e.stopPropagation();
+        if (subjects.length <= 1) {
+          message("Keep at least one subject tab.", false);
+          return;
+        }
+        if (!confirm("Delete subject tab \"" + s + "\"? Saved marks for this subject on this device will be removed from the tab list.")) return;
+        const all = read(DATA_KEY, {});
+        // remove saved registers for this subject across keys containing the subject name is complex; clear active only
+        subjects = subjects.filter(x => x !== s);
+        write(SUBJECTS_KEY, subjects);
+        if (activeSubject === s) {
+          activeSubject = subjects[0];
+          $("subject-name").value = activeSubject;
+        }
+        renderTabs();
+        if (loaded) loadRegister();
+        message("Subject tab removed.", true);
+      });
+
+      // round left side of tab when paired with delete
+      b.style.borderRadius = "8px 0 0 8px";
+      wrap.appendChild(b);
+      wrap.appendChild(del);
+      host.appendChild(wrap);
+    });
+    const add = document.createElement("button");
+    add.type = "button";
+    add.className = "subject-tab add";
+    add.textContent = "+ Add subject";
+    add.addEventListener("click", () => {
+      const n = prompt("Enter the name of another subject you teach:");
+      if (n && ensureSubject(n)) {
+        if (loaded) loadRegister();
+      }
+    });
+    host.appendChild(add);
+  }
+
+  function getSaved() {
+    const all = read(DATA_KEY, {});
+    return all[currentKey()] || null;
+  }
+
+  function saveCurrent(show) {
+    if (!loaded) return;
+    const all = read(DATA_KEY, {});
+    all[currentKey()] = students;
+    write(DATA_KEY, all);
+    if (show) message("Register saved on this device.", true);
+  }
+
+  function message(t, ok) {
+    const el = $("register-status");
+    el.textContent = t;
+    el.className = "register-status " + (ok ? "good" : "bad");
+  }
+
+  function calcTotals(termScores) {
+    const ca =
+      num(termScores.test1) +
+      num(termScores.proj) +
+      num(termScores.assign) +
+      num(termScores.note) +
+      num(termScores.test2);
+    termScores.totalCa = ca ? String(Math.round(ca * 10) / 10) : (termScores.totalCa || "");
+    const tot = num(termScores.totalCa) + num(termScores.exam);
+    termScores.total = tot ? String(Math.round(tot * 10) / 10) : (termScores.total || "");
+    if (tot >= 70) termScores.grade = "A";
+    else if (tot >= 60) termScores.grade = "B";
+    else if (tot >= 50) termScores.grade = "C";
+    else if (tot >= 40) termScores.grade = "D";
+    else if (tot > 0) termScores.grade = "F";
+    else if (!termScores.grade) termScores.grade = "";
+  }
+
+  function attendanceTotals() {
+    let p = 0, a = 0, l = 0;
+    students.forEach(s => {
+      (s.attendance || []).forEach(week => {
+        (week || []).forEach(v => {
+          if (v === "P") p++;
+          else if (v === "A") a++;
+          else if (v === "L") l++;
+        });
+      });
+    });
+    $("register-summary").innerHTML =
+      '<th colspan="3">TOTALS</th>' +
+      '<th colspan="55">Present: ' + p + ' &nbsp; Absent: ' + a + ' &nbsp; Late: ' + l +
+      ' &nbsp; · &nbsp; Students: ' + students.length + '</th>' +
+      '<th colspan="27">Academic scores entered by the subject teacher</th>';
+  }
+
+  function cycleDay(val) {
+    if (!val) return "P";
+    if (val === "P") return "A";
+    if (val === "A") return "L";
+    if (val === "L") return "E";
+    return "";
+  }
+
+  function render() {
+    const body = $("register-body");
+    if (!students.length) {
+      body.innerHTML =
+        '<tr><td colspan="85" style="padding:32px;text-align:center;font-size:13px;color:#64748b">No students yet. Use “Add Student” or “+5 blank rows”.</td></tr>';
+      attendanceTotals();
+      return;
+    }
+
+    body.innerHTML = students.map((s, i) => {
+      let html = '<tr data-index="' + i + '">';
+      html += '<td class="sn">' + (i + 1) + '</td>';
+      html += '<td class="name-col"><input class="name-input" data-field="name" value="' + clean(s.name) + '" aria-label="Student name"></td>';
+      html += '<td class="adm-col"><input data-field="adm" value="' + clean(s.adm) + '" aria-label="Admission number"></td>';
+
+      for (let w = 0; w < 11; w++) {
+        for (let d = 0; d < 5; d++) {
+          const v = (s.attendance[w] && s.attendance[w][d]) || "";
+          html +=
+            '<td class="day-cell"><button type="button" class="day-btn ' +
+            (v || "") +
+            '" data-week="' + w + '" data-day="' + d +
+            '" aria-label="Week ' + (w + 1) + ' day ' + (d + 1) + '">' +
+            (v || "") +
+            "</button></td>";
+        }
+      }
+
+      TERMS.forEach(term => {
+        SCORE_FIELDS.forEach(f => {
+          const val = (s.scores[term] && s.scores[term][f]) || "";
+          const cls = f === "grade" ? "grade-cell" : "score-cell";
+          html +=
+            '<td class="' + cls + '"><input data-term="' + term +
+            '" data-field="' + f + '" value="' + clean(val) +
+            '" aria-label="' + term + " " + f + '"></td>';
+        });
+      });
+
+      html += "</tr>";
+      return html;
+    }).join("");
+
+    body.querySelectorAll(".day-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const row = btn.closest("tr");
+        const idx = Number(row.dataset.index);
+        const w = Number(btn.dataset.week);
+        const d = Number(btn.dataset.day);
+        const next = cycleDay(students[idx].attendance[w][d]);
+        students[idx].attendance[w][d] = next;
+        btn.textContent = next;
+        btn.className = "day-btn " + (next || "");
+        attendanceTotals();
+        saveCurrent(false);
+      });
+    });
+
+    body.querySelectorAll("input").forEach(el => {
+      el.addEventListener("change", () => {
+        const row = el.closest("tr");
+        const idx = Number(row.dataset.index);
+        if (el.dataset.field === "name" || el.dataset.field === "adm") {
+          students[idx][el.dataset.field] = el.value;
+        } else if (el.dataset.term) {
+          const term = el.dataset.term;
+          const field = el.dataset.field;
+          students[idx].scores[term][field] = el.value;
+          if (field !== "grade" && field !== "total" && field !== "totalCa") {
+            calcTotals(students[idx].scores[term]);
+            row.querySelectorAll('input[data-term="' + term + '"]').forEach(inp => {
+              if (inp.dataset.field === "totalCa") inp.value = students[idx].scores[term].totalCa;
+              if (inp.dataset.field === "total") inp.value = students[idx].scores[term].total;
+              if (inp.dataset.field === "grade") inp.value = students[idx].scores[term].grade;
+            });
+          }
+        }
+        saveCurrent(false);
+      });
+    });
+
+    attendanceTotals();
+  }
+
+  function loadRegister() {
+    const name = $("subject-name").value.trim();
+    if (name) ensureSubject(name);
+    if (!activeSubject) {
+      message("Enter or select a subject first.", false);
+      return;
+    }
+
+    const key = $("att-class").value + "|" + $("att-arm").value;
+    const saved = getSaved();
+
+    if (saved && Array.isArray(saved) && saved.length) {
+      students = saved.map(normalizeStudent);
+    } else if (demo[key]) {
+      students = demo[key].map(([n, a]) => blankStudent(n, a));
+    } else {
+      students = Array.from({ length: 22 }, () => blankStudent("", ""));
+    }
+
+    loaded = true;
+    $("register-caption").textContent =
+      activeSubject + " · " + $("att-class").value + " " + $("att-arm").value;
+    $("sheet-meta").innerHTML =
+      "<span>Subject: <b>" + clean(activeSubject) + "</b></span>" +
+      "<span>Class / Arm: <b>" + clean($("att-class").value + " " + $("att-arm").value) + "</b></span>" +
+      "<span>Session: <b>" + clean($("att-session").value || "—") + "</b></span>";
+    render();
+    message("Register loaded. Changes save automatically on this device.", true);
+  }
+
+  $("load-register").addEventListener("click", loadRegister);
+
+  $("add-student").addEventListener("click", () => {
+    if (!loaded) {
+      message("Click “Load / Create Register” first.", false);
+      return;
+    }
+    const n = $("new-student-name").value.trim();
+    const a = $("new-student-adm").value.trim();
+    if (!n) {
+      message("Enter a student name.", false);
+      return;
+    }
+    students.push(blankStudent(n, a));
+    $("new-student-name").value = "";
+    $("new-student-adm").value = "";
+    render();
+    saveCurrent(false);
+    message("Student added.", true);
+  });
+
+  $("add-blank-rows").addEventListener("click", () => {
+    if (!loaded) {
+      message("Click “Load / Create Register” first.", false);
+      return;
+    }
+    for (let i = 0; i < 5; i++) students.push(blankStudent("", ""));
+    render();
+    saveCurrent(false);
+    message("5 blank rows added.", true);
+  });
+
+  $("save-register").addEventListener("click", () => {
+    if (!loaded) {
+      message("Load a register first.", false);
+      return;
+    }
+    saveCurrent(true);
+  });
+
+  /* Subject register is private to the subject teacher (not submitted to Admin). */
+
+  $("print-register").addEventListener("click", () => {
+    if (!loaded) {
+      message("Load a register before printing.", false);
+      return;
+    }
+    window.print();
+  });
+
+  $("export-register").addEventListener("click", () => {
+    if (!loaded) {
+      message("Load a register before exporting.", false);
+      return;
+    }
+    const dayHeaders = [];
+    for (let w = 1; w <= 11; w++) DAYS.forEach(d => dayHeaders.push("Wk" + w + "-" + d));
+    const scoreHeaders = [];
+    ["First", "Second", "Third"].forEach(t => {
+      ["Test1", "Proj", "Assign", "Note", "Test2", "TotCA", "Exam", "Total", "Grade"].forEach(f =>
+        scoreHeaders.push(t + "-" + f)
+      );
+    });
+    const headers = ["No", "Student Name", "Admission Number", ...dayHeaders, ...scoreHeaders];
+    const rows = students.map((s, i) => {
+      const days = [];
+      s.attendance.forEach(week => week.forEach(d => days.push(d || "")));
+      const scores = [];
+      TERMS.forEach(t => SCORE_FIELDS.forEach(f => scores.push((s.scores[t] && s.scores[t][f]) || "")));
+      return [i + 1, s.name, s.adm, ...days, ...scores];
+    });
+    const csv = [headers, ...rows]
+      .map(r => r.map(v => '"' + String(v ?? "").replace(/"/g, '""') + '"').join(","))
+      .join("\r\n");
+    const blob = new Blob([csv], { type: "text/csv;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download =
+      "subject-register-" +
+      activeSubject.replace(/[^a-z0-9]+/gi, "-").toLowerCase() +
+      ".csv";
+    a.click();
+    URL.revokeObjectURL(url);
+    message("CSV exported.", true);
+  });
+
+  ["att-class", "att-arm", "att-session"].forEach(id => {
+    $(id).addEventListener("change", () => {
+      if (loaded) loadRegister();
+    });
+  });
+
+  $("subject-name").addEventListener("keydown", e => {
+    if (e.key === "Enter") {
+      e.preventDefault();
+      loadRegister();
+    }
+  });
+  $("new-student-name").addEventListener("keydown", e => {
+    if (e.key === "Enter") {
+      e.preventDefault();
+      $("add-student").click();
+    }
+  });
+  $("new-student-adm").addEventListener("keydown", e => {
+    if (e.key === "Enter") {
+      e.preventDefault();
+      $("add-student").click();
+    }
+  });
+
+  subjects = Array.isArray(subjects) ? subjects.filter(Boolean) : [];
+  if (!subjects.length) subjects = ["Mathematics"];
+  activeSubject = subjects[0];
+  $("subject-name").value = activeSubject;
+  if ($("subject-search")) {
+    $("subject-search").addEventListener("input", renderTabs);
+  }
+  renderTabs();
+  message('Select class & arm, then click “Load / Create Register”.', true);
+})();
+  </script>
+<script src="../../js/theme.js">
+</script>
+<script>(function(){var s='college';try{s=localStorage.getItem('sams.activeSection')||'college'}catch(e){}var d=s+'-dashboard.html';document.querySelectorAll('.sidenav a').forEach(function(a){if(/dashboard\.html$/.test(a.getAttribute('href')||''))a.setAttribute('href',d)});})();</script><script src="../../js/section-sidebar.js"></script></body>
+</html>
